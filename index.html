@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일룸스테이 원룸텔 신도림점 | 신도림역 고시원 월 43만 원부터 · 전 객실 개인 화장실</title>
+  <meta name="description" content="신도림역 2번 출구 도보 6분. 전 객실 개인 화장실·샤워실, 개별 에어컨·냉장고·와이파이, 관리비·공과금 0원. 월 43~53만 원, 보증금 15만 원, 단기 1주부터 입실 가능한 일룸스테이 원룸텔 신도림점입니다." />
+  <meta name="theme-color" content="#0A101C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="일룸스테이 원룸텔 신도림점 | 신도림역 고시원 월 43만 원부터" />
+  <meta property="og:description" content="전 객실 개인 화장실·샤워실 · 관리비·공과금 0원 · 신도림역 2번 출구 도보 6분 · 단기 1주부터 입실 가능" />
+  <meta property="og:image" content="https://ilroomstay-cloud.github.io/images/hero.jpg" />
+  <meta property="og:url" content="https://ilroomstay-cloud.github.io/" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #0A101C;
+      --bg-soft: #0C1421;
+      --card: #121C2C;
+      --card-2: #162235;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #EDF2F8;
+      --sub: #A7B4C6;
+      --muted: #7A8798;
+      --accent: #FFD24A;
+      --accent-hover: #FFDF77;
+      --accent-ink: #101828;
+      --accent-soft: rgba(255, 210, 74, 0.12);
+      --kakao: #FEE500;
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 16, 28, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 14px;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+    nav a:hover { color: var(--accent); }
+    .tel-pill {
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .tel-pill:hover { background: var(--accent-hover); }
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .brand-sub { display: none; }
+      .brand-name { font-size: 16px; }
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-kakao { background: var(--kakao); color: #191919; font-weight: 800; }
+    .btn-kakao:hover { background: #FFEB4D; }
+    .btn-ghost {
+      background: var(--card);
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--card-2); border-color: rgba(255, 255, 255, 0.3); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-top: 34px; padding-bottom: 8px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 210, 74, 0.32);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+    .hero-price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 18px;
+    }
+    .hero-price strong {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+    .hero-price span { font-size: 12.5px; color: var(--muted); }
+    .hero-lede {
+      font-size: 15px;
+      color: var(--sub);
+      margin-bottom: 26px;
+      max-width: 46ch;
+    }
+    .hero-lede strong { color: var(--text); font-weight: 700; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-photo-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: zoom-in;
+    }
+    .hero-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+    .hero-photo-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 38%;
+      background: linear-gradient(to top, rgba(6, 11, 20, 0.9), rgba(6, 11, 20, 0));
+      pointer-events: none;
+    }
+    .photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: rgba(237, 242, 248, 0.82);
+    }
+    @media (max-width: 860px) {
+      .hero { padding-top: 16px; padding-bottom: 4px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-visual { order: -1; }
+      .hero-photo-card img { aspect-ratio: 4 / 3; }
+      .hero h1 { font-size: clamp(26px, 7vw, 34px); }
+      .hero-actions .btn { flex: 1 1 auto; }
+    }
+
+    /* ---------- Summary cards ---------- */
+    .summary { padding-top: 26px; padding-bottom: 10px; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 18px 18px 16px;
+    }
+    .summary-card .s-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .summary-card .s-value {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .summary-card .s-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    @media (max-width: 860px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ---------- Section base ---------- */
+    section { padding: 58px 0; scroll-margin-top: 74px; }
+    .section-head { margin-bottom: 26px; }
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--sub);
+      max-width: 62ch;
+    }
+    .divider { height: 1px; background: var(--line); }
+
+    /* ---------- Rooms ---------- */
+    .room-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 14px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .room-tabs::-webkit-scrollbar { display: none; }
+    .room-tab {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--sub);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .room-tab:hover { color: var(--text); border-color: var(--line-strong); }
+    .room-tab[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 800;
+    }
+
+    .room-panel {
+      display: grid;
+      grid-template-columns: 1fr 0.92fr;
+      gap: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .room-photo {
+      position: relative;
+      min-height: 340px;
+      background: var(--bg-soft);
+      cursor: zoom-in;
+    }
+    .room-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .room-photo .ph-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(6, 11, 20, 0.7);
+      backdrop-filter: blur(4px);
+      color: rgba(237, 242, 248, 0.9);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .room-info {
+      padding: 24px 24px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+    .room-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .room-chips span {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(255, 210, 74, 0.24);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .room-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .room-name {
+      font-size: clamp(20px, 2.6vw, 25px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .room-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .room-desc {
+      font-size: 14px;
+      color: var(--sub);
+      margin-bottom: 18px;
+    }
+    .room-specs { border-top: 1px solid var(--line); margin-bottom: 20px; }
+    .room-spec {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .room-spec dt { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .room-spec dd { color: var(--text); }
+    .room-info .btn { width: 100%; margin-top: auto; }
+    @media (max-width: 860px) {
+      .room-panel { grid-template-columns: 1fr; }
+      .room-photo { min-height: 0; aspect-ratio: 3 / 4; }
+      .room-info { padding: 20px 18px 20px; }
+    }
+
+    .note-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--sub);
+    }
+    .note-bar strong { color: var(--accent); font-weight: 800; }
+
+    /* ---------- Video ---------- */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 720px;
+    }
+    .video-item { display: flex; flex-direction: column; }
+    .video-card {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .video-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .video-card:hover img { transform: scale(1.03); }
+    .video-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 45%;
+      background: linear-gradient(to top, rgba(5, 10, 20, 0.88), rgba(5, 10, 20, 0));
+      pointer-events: none;
+    }
+    .play {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play span {
+      width: clamp(38px, 8vw, 54px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .play span::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-left: clamp(10px, 2vw, 14px) solid var(--accent-ink);
+      border-top: clamp(6px, 1.2vw, 8px) solid transparent;
+      border-bottom: clamp(6px, 1.2vw, 8px) solid transparent;
+      margin-left: 4px;
+    }
+    .video-cap {
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .video-cap b { display: block; color: var(--sub); font-weight: 700; font-size: 12.5px; }
+
+    /* ---------- Equipment list + collage ---------- */
+    .equip-wrap {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .equip-list { display: flex; flex-direction: column; gap: 20px; }
+    .equip-item {
+      border-left: 2px solid var(--accent);
+      padding-left: 14px;
+    }
+    .equip-item h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 3px; }
+    .equip-item p { font-size: 13.5px; color: var(--sub); }
+    @media (max-width: 860px) {
+      .equip-wrap { grid-template-columns: 1fr; gap: 24px; }
+      .equip-list { gap: 16px; }
+    }
+    .collage {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      height: clamp(320px, 48vw, 500px);
+    }
+    .collage figure {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: zoom-in;
+    }
+    .collage figure:first-child { grid-row: span 2; }
+    .collage img { width: 100%; height: 100%; object-fit: cover; }
+    .collage figcaption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: rgba(237, 242, 248, 0.9);
+      background: linear-gradient(to top, rgba(6, 11, 20, 0.85), rgba(6, 11, 20, 0));
+    }
+
+    /* ---------- Facilities ---------- */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .facility-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .facility-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .facility-body { padding: 14px 16px 16px; }
+    .facility-body h3 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .facility-body p { font-size: 13px; color: var(--sub); }
+    @media (max-width: 860px) {
+      .facility-grid { grid-template-columns: repeat(2, 1fr); }
+      .facility-card:last-child { grid-column: span 2; }
+    }
+
+    /* ---------- Price table ---------- */
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .price-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--card-2);
+    }
+    .price-head strong { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .price-head span { font-size: 12px; color: var(--muted); }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .pr-main { display: flex; flex-direction: column; gap: 2px; }
+    .pr-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .pr-sub { font-size: 11.5px; color: var(--muted); }
+    .pr-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    @media (max-width: 480px) {
+      .price-row { padding: 14px 16px; }
+      .price-head { padding: 14px 16px; }
+      .pr-name { font-size: 13.5px; }
+      .pr-val { font-size: 14px; }
+    }
+
+    /* ---------- Manage / safety ---------- */
+    .manage-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 32px;
+    }
+    .manage-item {
+      display: flex;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .manage-item::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 10px;
+    }
+    .manage-item h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+    .manage-item p { font-size: 13px; color: var(--sub); }
+    @media (max-width: 760px) {
+      .manage-list { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 2px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    .faq-q:hover { color: var(--accent); }
+    .faq-icon {
+      flex: 0 0 auto;
+      position: relative;
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s ease;
+    }
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .faq-icon::before { left: 0; right: 0; top: 7px; height: 2px; }
+    .faq-icon::after { top: 0; bottom: 0; left: 7px; width: 2px; }
+    .faq-q[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      padding: 0 2px 20px;
+      font-size: 14px;
+      color: var(--sub);
+      max-width: 72ch;
+    }
+    .faq-a strong { color: var(--text); font-weight: 700; }
+
+    /* ---------- CTA band ---------- */
+    .cta-band {
+      background: linear-gradient(135deg, rgba(255, 210, 74, 0.14), rgba(255, 210, 74, 0.04));
+      border: 1px solid rgba(255, 210, 74, 0.3);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .cta-band h2 { font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; letter-spacing: -0.02em; }
+    .cta-band p { font-size: 13.5px; color: var(--sub); margin-top: 4px; }
+    .cta-band .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ---------- Location ---------- */
+    .location-box {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .loc-body { padding: 24px; }
+    .loc-rows { display: flex; flex-direction: column; }
+    .loc-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .loc-row:first-child { padding-top: 0; }
+    .loc-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .loc-val { font-size: 14px; color: var(--text); }
+    .loc-val a { border-bottom: 1px solid rgba(255, 210, 74, 0.4); white-space: nowrap; }
+    .loc-val a:hover { color: var(--accent); }
+    .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .loc-photo { position: relative; min-height: 300px; cursor: zoom-in; }
+    .loc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .loc-photo figcaption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 12px 14px;
+      font-size: 11.5px;
+      color: rgba(237, 242, 248, 0.85);
+      background: linear-gradient(to top, rgba(6, 11, 20, 0.85), rgba(6, 11, 20, 0));
+    }
+    @media (max-width: 860px) {
+      .location-box { grid-template-columns: 1fr; }
+      .loc-body { padding: 20px 18px; }
+      .loc-photo { min-height: 0; aspect-ratio: 4 / 3; }
+      .loc-actions .btn { flex: 1 1 auto; }
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 40px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .footer-brand { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-note { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.7; }
+
+    /* ---------- Mobile fixed bar ---------- */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      display: none;
+      gap: 8px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(10, 16, 28, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+    }
+    .mobile-bar a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 2px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .mb-call { background: var(--card); border: 1px solid var(--line-strong); color: var(--text); }
+    .mb-kakao { background: var(--kakao); color: #191919; }
+    .mb-reserve { background: var(--accent); color: var(--accent-ink); flex: 1.15 !important; }
+    @media (max-width: 760px) {
+      .mobile-bar { display: flex; }
+      body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      section { padding: 44px 0; }
+    }
+
+    /* ---------- To top ---------- */
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 24px;
+      z-index: 55;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(237, 242, 248, 0.92);
+      color: var(--accent-ink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .to-top.show { display: flex; }
+    @media (max-width: 760px) {
+      .to-top { bottom: calc(88px + env(safe-area-inset-bottom)); }
+    }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 6, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 12px; object-fit: contain; }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">일룸스테이 원룸텔</span>
+        <span class="brand-sub">신도림점 · 서울 영등포구 도영로7길 4</span>
+      </a>
+      <div class="header-right">
+        <nav>
+          <a href="#rooms">객실</a>
+          <a href="#price">입실료</a>
+          <a href="#facilities">공용시설</a>
+          <a href="#location">오시는 길</a>
+        </nav>
+        <a href="tel:010-5825-4303" class="tel-pill">전화 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <div class="container hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="badge">신도림역 2번 출구 도보 6분 · 전 객실 개인 화장실</span>
+          <h1>신도림역 고시원·원룸텔<br>월 43만 원부터, 일룸스테이</h1>
+          <div class="hero-price">
+            <strong>월 43~53만 원</strong>
+            <span>방 타입·계약 기간에 따라 다릅니다</span>
+          </div>
+          <p class="hero-lede">
+            전 객실 <strong>개인 화장실·샤워실</strong>과 개별 에어컨, 냉장고, 개별 와이파이를 갖춘 원룸형 주거 공간입니다.
+            전기·수도·가스·인터넷까지 관리비 없이 월 입실료만으로 지내실 수 있고, 단기 1주 입실도 가능합니다.
+          </p>
+          <div class="hero-actions">
+            <a href="https://open.kakao.com/o/srvdXvVi" data-reserve class="btn btn-accent">룸투어 예약하기</a>
+            <a href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener" class="btn btn-kakao">카카오톡 상담</a>
+            <a href="tel:010-5825-4303" class="btn btn-ghost">전화 010-5825-4303</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-card" data-zoom>
+            <img src="images/hero.jpg" alt="일룸스테이 원룸텔 신도림점 실제 객실 내부" fetchpriority="high" />
+            <div class="photo-caption">일룸스테이 신도림점 실제 객실 촬영 · 눌러서 크게 보기</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Summary ===== -->
+    <div class="container summary">
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="s-label">월 입실료</div>
+          <div class="s-value">43~53만 원</div>
+          <div class="s-sub">S·A·B·C 타입 기준</div>
+        </div>
+        <div class="summary-card">
+          <div class="s-label">보증금</div>
+          <div class="s-value">15만 원</div>
+          <div class="s-sub">단기 1주부터 입실 가능</div>
+        </div>
+        <div class="summary-card">
+          <div class="s-label">화장실·샤워실</div>
+          <div class="s-value">전 객실</div>
+          <div class="s-sub">방 안에 개인 화장실</div>
+        </div>
+        <div class="summary-card">
+          <div class="s-label">역세권</div>
+          <div class="s-value">도보 6분</div>
+          <div class="s-sub">신도림역 2번 출구 562m</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container"><div class="divider" style="margin-top:34px"></div></div>
+
+    <!-- ===== Rooms ===== -->
+    <section id="rooms">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">객실</span>
+          <h2 class="section-title">신도림역 고시원 일룸스테이<br>방 4가지 · 전 객실 개인 화장실</h2>
+          <p class="section-desc">
+            모든 방에 개인 화장실·샤워실, 개별 에어컨, 냉장고, TV, 개별 와이파이가 있습니다.
+            창문 위치와 방 크기에 따라 고르실 수 있습니다.
+          </p>
+        </div>
+
+        <div class="room-tabs" role="tablist" aria-label="객실 타입 선택">
+          <button class="room-tab" role="tab" id="tab-s" aria-controls="panel-s" aria-selected="true">S타입</button>
+          <button class="room-tab" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="false" tabindex="-1">A타입</button>
+          <button class="room-tab" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1">B타입</button>
+          <button class="room-tab" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1">C타입</button>
+          <button class="room-tab" role="tab" id="tab-d" aria-controls="panel-d" aria-selected="false" tabindex="-1">단기 입실</button>
+        </div>
+
+        <!-- S타입 -->
+        <div class="room-panel" role="tabpanel" id="panel-s" aria-labelledby="tab-s">
+          <div class="room-photo" data-zoom>
+            <img src="images/room_s.jpg" alt="일룸스테이 신도림점 S타입 방음 독립 객실" />
+            <span class="ph-chip">실제 객실 촬영</span>
+          </div>
+          <div class="room-info">
+            <div class="room-chips"><span>방음 독립</span><span>1인</span><span>개인 화장실</span></div>
+            <div class="room-title-row">
+              <h3 class="room-name">S타입 · 방음 독립Room</h3>
+              <div class="room-price">상담 문의</div>
+            </div>
+            <p class="room-desc">
+              방음 구조로 조용히 지내고 싶은 분께 맞는 객실입니다. 휴식이나 공부, 재택근무에 집중하기 좋습니다.
+            </p>
+            <dl class="room-specs">
+              <div class="room-spec"><dt>침구</dt><dd>침대 · 매트리스 · 이불</dd></div>
+              <div class="room-spec"><dt>가전</dt><dd>개별 에어컨 · 냉장고 · TV</dd></div>
+              <div class="room-spec"><dt>화장실</dt><dd>개인 화장실 · 샤워실</dd></div>
+              <div class="room-spec"><dt>기타</dt><dd>책상 · 수납 · 개별 와이파이 · 도어락</dd></div>
+            </dl>
+            <a href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener" class="btn btn-accent">이 방 남았는지 물어보기</a>
+          </div>
+        </div>
+
+        <!-- A타입 -->
+        <div class="room-panel" role="tabpanel" id="panel-a" aria-labelledby="tab-a" hidden>
+          <div class="room-photo" data-zoom>
+            <img src="images/room_a.jpg" alt="일룸스테이 신도림점 A타입 외창 넓은방" />
+            <span class="ph-chip">실제 객실 촬영</span>
+          </div>
+          <div class="room-info">
+            <div class="room-chips"><span>외창</span><span>여유 공간</span><span>개인 화장실</span></div>
+            <div class="room-title-row">
+              <h3 class="room-name">A타입 · 외창 넓은방</h3>
+              <div class="room-price">월 49~53만 원</div>
+            </div>
+            <p class="room-desc">
+              바깥 창문이 있어 환기와 채광이 좋고, 침대와 책상 외에 동선이 비교적 여유 있는 객실입니다.
+            </p>
+            <dl class="room-specs">
+              <div class="room-spec"><dt>창문</dt><dd>외창 (채광·환기 좋음)</dd></div>
+              <div class="room-spec"><dt>가전</dt><dd>개별 에어컨 · 냉장고 · TV</dd></div>
+              <div class="room-spec"><dt>화장실</dt><dd>개인 화장실 · 샤워실</dd></div>
+              <div class="room-spec"><dt>기타</dt><dd>책상 · 수납 · 개별 와이파이 · 도어락</dd></div>
+            </dl>
+            <a href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener" class="btn btn-accent">이 방 남았는지 물어보기</a>
+          </div>
+        </div>
+
+        <!-- B타입 -->
+        <div class="room-panel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+          <div class="room-photo" data-zoom>
+            <img src="images/room_b.jpg" alt="일룸스테이 신도림점 B타입 외창 쾌적형" />
+            <span class="ph-chip">실제 객실 촬영</span>
+          </div>
+          <div class="room-info">
+            <div class="room-chips"><span>외창</span><span>균형형</span><span>개인 화장실</span></div>
+            <div class="room-title-row">
+              <h3 class="room-name">B타입 · 외창 쾌적형</h3>
+              <div class="room-price">월 47~49만 원</div>
+            </div>
+            <p class="room-desc">
+              외부 창문이 있어 답답하지 않고, 생활에 필요한 수납과 가구가 실용적으로 배치된 객실입니다.
+            </p>
+            <dl class="room-specs">
+              <div class="room-spec"><dt>창문</dt><dd>외창</dd></div>
+              <div class="room-spec"><dt>가전</dt><dd>개별 에어컨 · 냉장고 · TV</dd></div>
+              <div class="room-spec"><dt>화장실</dt><dd>개인 화장실 · 샤워실</dd></div>
+              <div class="room-spec"><dt>기타</dt><dd>책상 · 수납 · 개별 와이파이 · 도어락</dd></div>
+            </dl>
+            <a href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener" class="btn btn-accent">이 방 남았는지 물어보기</a>
+          </div>
+        </div>
+
+        <!-- C타입 -->
+        <div class="room-panel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>
+          <div class="room-photo" data-zoom>
+            <img src="images/room_c.jpg" alt="일룸스테이 신도림점 C타입 내창 실속형" />
+            <span class="ph-chip">실제 객실 촬영</span>
+          </div>
+          <div class="room-info">
+            <div class="room-chips"><span>내창</span><span>실속형</span><span>개인 화장실</span></div>
+            <div class="room-title-row">
+              <h3 class="room-name">C타입 · 내창 실속형</h3>
+              <div class="room-price">월 43~45만 원</div>
+            </div>
+            <p class="room-desc">
+              관리비 부담 없이 개인 화장실·샤워실과 기본 옵션을 모두 이용하실 수 있는 실속형 객실입니다.
+            </p>
+            <dl class="room-specs">
+              <div class="room-spec"><dt>창문</dt><dd>내창</dd></div>
+              <div class="room-spec"><dt>가전</dt><dd>개별 에어컨 · 냉장고 · TV</dd></div>
+              <div class="room-spec"><dt>화장실</dt><dd>개인 화장실 · 샤워실</dd></div>
+              <div class="room-spec"><dt>기타</dt><dd>책상 · 수납 · 개별 와이파이 · 도어락</dd></div>
+            </dl>
+            <a href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener" class="btn btn-accent">이 방 남았는지 물어보기</a>
+          </div>
+        </div>
+
+        <!-- 단기 입실 -->
+        <div class="room-panel" role="tabpanel" id="panel-d" aria-labelledby="tab-d" hidden>
+          <div class="room-photo" data-zoom>
+            <img src="images/hero.jpg" alt="일룸스테이 신도림점 객실 내부" />
+            <span class="ph-chip">단기 입실 안내</span>
+          </div>
+          <div class="room-info">
+            <div class="room-chips"><span>1주부터</span><span>출장·교육·인턴</span><span>기간 협의</span></div>
+            <div class="room-title-row">
+              <h3 class="room-name">단기 입실 · 1주부터</h3>
+              <div class="room-price">기간에 맞춰 안내</div>
+            </div>
+            <p class="room-desc">
+              출장, 교육, 인턴처럼 짧은 기간 머무실 때 1주·2주 단위로 입실하실 수 있습니다.
+              남은 방과 일정에 맞춰 요금을 안내해 드립니다.
+            </p>
+            <dl class="room-specs">
+              <div class="room-spec"><dt>최소 기간</dt><dd>1주부터</dd></div>
+              <div class="room-spec"><dt>보증금</dt><dd>15만 원</dd></div>
+              <div class="room-spec"><dt>포함</dt><dd>관리비·공과금 0원 (전기·수도·가스·인터넷)</dd></div>
+              <div class="room-spec"><dt>이용</dt><dd>개인 화장실 · 침구 · 공용 주방 · 세탁기</dd></div>
+            </dl>
+            <a href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener" class="btn btn-accent">단기 입실 가능한지 물어보기</a>
+          </div>
+        </div>
+
+        <div class="note-bar">
+          <strong>2개월 선불 입실 시 첫 달 1만 원 할인</strong>
+          <span>· 단기(1주·2주) 입실은 남은 방과 일정에 맞춰 안내해 드립니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- ===== Video ===== -->
+    <section id="video">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">영상</span>
+          <h2 class="section-title">영상으로 보는 일룸스테이</h2>
+          <p class="section-desc">매일 올리는 릴스와 소개 영상으로 방과 건물 분위기를 먼저 확인하실 수 있습니다.</p>
+        </div>
+        <div class="video-grid">
+          <div class="video-item">
+            <a href="https://youtu.be/nXO01xHGP4Y" target="_blank" rel="noopener" class="video-card" aria-label="유튜브로 일룸스테이 소개 영상 보기">
+              <img src="images/hero.jpg" alt="일룸스테이 소개 영상 썸네일" loading="lazy" />
+              <span class="play"><span></span></span>
+            </a>
+            <div class="video-cap"><b>유튜브 · 소개 영상</b>방과 건물을 한 번에</div>
+          </div>
+          <div class="video-item">
+            <a href="https://www.instagram.com/ilroom_stay/" target="_blank" rel="noopener" class="video-card" aria-label="인스타그램 @ilroom_stay 릴스 보기">
+              <img src="images/room_b.jpg" alt="인스타그램 릴스 썸네일 (객실)" loading="lazy" />
+              <span class="play"><span></span></span>
+            </a>
+            <div class="video-cap"><b>인스타그램 · 객실 릴스</b>@ilroom_stay 매일 업로드</div>
+          </div>
+          <div class="video-item">
+            <a href="https://www.instagram.com/ilroom_stay/" target="_blank" rel="noopener" class="video-card" aria-label="인스타그램 @ilroom_stay 건물 릴스 보기">
+              <img src="images/corridor.jpg" alt="인스타그램 릴스 썸네일 (건물)" loading="lazy" />
+              <span class="play"><span></span></span>
+            </a>
+            <div class="video-cap"><b>인스타그램 · 건물 릴스</b>복도·공용부 분위기</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- ===== Equipment ===== -->
+    <section id="equipment">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">객실 설비</span>
+          <h2 class="section-title">방 안에 다 있는 설비</h2>
+          <p class="section-desc">공용 화장실을 기다리거나 따로 사야 하는 물건 없이, 방 안에서 생활이 되도록 갖췄습니다.</p>
+        </div>
+        <div class="equip-wrap">
+          <div class="equip-list">
+            <div class="equip-item">
+              <h3>개인 화장실·샤워실</h3>
+              <p>방 안에 세면대와 샤워기, 화장실이 따로 있습니다.</p>
+            </div>
+            <div class="equip-item">
+              <h3>개별 에어컨</h3>
+              <p>방마다 실내 온도를 직접 조절하실 수 있습니다.</p>
+            </div>
+            <div class="equip-item">
+              <h3>냉장고·TV</h3>
+              <p>방마다 냉장고와 TV가 기본으로 들어 있습니다.</p>
+            </div>
+            <div class="equip-item">
+              <h3>개별 와이파이</h3>
+              <p>방마다 개별 와이파이로 따로 씁니다.</p>
+            </div>
+            <div class="equip-item">
+              <h3>책상·수납장</h3>
+              <p>책상과 서랍, 벽 수납장이 붙어 있어 짐이 정리됩니다.</p>
+            </div>
+            <div class="equip-item">
+              <h3>개별 도어락</h3>
+              <p>방마다 비밀번호 잠금으로 관리됩니다.</p>
+            </div>
+          </div>
+          <div class="collage">
+            <figure data-zoom>
+              <img src="images/room_s.jpg" alt="객실 안 개인 화장실과 세면대" loading="lazy" />
+              <figcaption>개인 화장실 · 침대</figcaption>
+            </figure>
+            <figure data-zoom>
+              <img src="images/room_c.jpg" alt="객실 책상과 침대" loading="lazy" />
+              <figcaption>책상 · 화장실</figcaption>
+            </figure>
+            <figure data-zoom>
+              <img src="images/room_a.jpg" alt="객실 수납장과 창가" loading="lazy" />
+              <figcaption>침대 · 수납</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- ===== Facilities ===== -->
+    <section id="facilities">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">공용 시설</span>
+          <h2 class="section-title">공용 시설과 관리</h2>
+          <p class="section-desc">주 6회 정기 청소로 주방과 복도, 세탁 공간을 깔끔하게 유지하고 있습니다.</p>
+        </div>
+        <div class="facility-grid">
+          <div class="facility-card">
+            <img src="images/kitchen.jpg" alt="공용 주방" data-zoom loading="lazy" />
+            <div class="facility-body">
+              <h3>공용 주방</h3>
+              <p>인덕션, 전자레인지, 전기밥솥, 정수기, 식기 건조 공간이 있어 간단한 조리가 가능합니다.</p>
+            </div>
+          </div>
+          <div class="facility-card">
+            <img src="images/laundry.jpg" alt="세탁실과 건조기" style="object-position: 74% 55%" data-zoom loading="lazy" />
+            <div class="facility-body">
+              <h3>세탁기·건조기</h3>
+              <p>별도 코인 요금 없이 세탁기와 건조기를 쓰실 수 있습니다. 세탁세제도 구비되어 있습니다.</p>
+            </div>
+          </div>
+          <div class="facility-card">
+            <img src="images/corridor.jpg" alt="객실 복도" data-zoom loading="lazy" />
+            <div class="facility-body">
+              <h3>복도·보안</h3>
+              <p>전 객실 개별 도어락과 공용부 CCTV로 관리하고 있습니다. 주 6회 청소합니다.</p>
+            </div>
+          </div>
+          <div class="facility-card">
+            <img src="images/entrance.jpg" alt="건물 출입구" data-zoom loading="lazy" />
+            <div class="facility-body">
+              <h3>건물 출입구</h3>
+              <p>도영로7길 4 건물 2·3·4층을 사용합니다. 현관 출입 보안이 유지됩니다.</p>
+            </div>
+          </div>
+          <div class="facility-card">
+            <img src="images/rooftop.jpg" alt="옥상 휴게 공간" data-zoom loading="lazy" />
+            <div class="facility-body">
+              <h3>옥상 휴게 공간</h3>
+              <p>잠시 바람을 쐬거나 쉬어 갈 수 있는 옥상 벤치 공간이 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- ===== Price ===== -->
+    <section id="price">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">입실료</span>
+          <h2 class="section-title">일룸스테이 신도림점 입실료</h2>
+          <p class="section-desc">표시된 금액은 실제 입실 기준이며, 방 타입과 계약 기간에 따라 달라집니다. 정확한 금액은 상담으로 확인해 주세요.</p>
+        </div>
+        <div class="price-card">
+          <div class="price-head">
+            <strong>방 타입별 월 입실료</strong>
+            <span>2026년 12월 기준</span>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">S타입 · 방음 독립Room</span><span class="pr-sub">방음 독립 · 1인</span></div>
+            <div class="pr-val">상담 문의</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">A타입 · 외창 넓은방</span><span class="pr-sub">외창 · 여유 공간</span></div>
+            <div class="pr-val">49~53만 원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">B타입 · 외창 쾌적형</span><span class="pr-sub">외창 · 균형형</span></div>
+            <div class="pr-val">47~49만 원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">C타입 · 내창 실속형</span><span class="pr-sub">내창 · 실속형</span></div>
+            <div class="pr-val">43~45만 원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">보증금</span><span class="pr-sub">단기 1주·2주 입실은 기간에 맞춰 안내</span></div>
+            <div class="pr-val">15만 원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">최소 계약</span><span class="pr-sub">단기 1주 입실은 기간에 맞춰 안내</span></div>
+            <div class="pr-val">1개월</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">선불 입실 할인</span><span class="pr-sub">2개월 선불 입실 시</span></div>
+            <div class="pr-val">첫 달 1만 원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">관리비·공과금 (전기·수도·가스·인터넷)</span><span class="pr-sub">추가 비용 없음</span></div>
+            <div class="pr-val">0원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">에어컨·냉장고·개별 와이파이</span><span class="pr-sub">추가 비용 없음</span></div>
+            <div class="pr-val">0원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">세탁기·건조기·세제</span><span class="pr-sub">추가 비용 없음</span></div>
+            <div class="pr-val">0원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">쌀·조미료 (공용 주방)</span><span class="pr-sub">추가 비용 없음</span></div>
+            <div class="pr-val">0원</div>
+          </div>
+          <div class="price-row">
+            <div class="pr-main"><span class="pr-name">주 6회 청소·월 1회 방역</span><span class="pr-sub">추가 비용 없음</span></div>
+            <div class="pr-val">0원</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- ===== Manage & safety ===== -->
+    <section id="safety">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">관리·안전</span>
+          <h2 class="section-title">관리와 안전</h2>
+        </div>
+        <div class="manage-list">
+          <div class="manage-item">
+            <div>
+              <h3>CCTV</h3>
+              <p>공용부에 설치되어 있습니다.</p>
+            </div>
+          </div>
+          <div class="manage-item">
+            <div>
+              <h3>개별 도어락</h3>
+              <p>방마다 비밀번호 잠금으로 관리합니다.</p>
+            </div>
+          </div>
+          <div class="manage-item">
+            <div>
+              <h3>주 6회 청소</h3>
+              <p>복도·주방·세탁 공간을 정기적으로 청소합니다.</p>
+            </div>
+          </div>
+          <div class="manage-item">
+            <div>
+              <h3>월 1회 방역</h3>
+              <p>공용부 방역을 정기적으로 진행합니다.</p>
+            </div>
+          </div>
+          <div class="manage-item">
+            <div>
+              <h3>엘리베이터 없음</h3>
+              <p>2·3·4층은 계단으로 오르내립니다.</p>
+            </div>
+          </div>
+          <div class="manage-item">
+            <div>
+              <h3>전용 주차 없음</h3>
+              <p>건물 내 주차 공간이 없어 대중교통 이용을 권합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">입실 안내</span>
+          <h2 class="section-title">입실 전 자주 묻는 질문</h2>
+        </div>
+        <div class="faq">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-1" id="q1">
+              보증금과 관리비는 얼마인가요?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-1" role="region" aria-labelledby="q1" hidden>
+              보증금은 <strong>15만 원</strong>입니다. 월 입실료에 전기·수도·가스·인터넷 등 관리비와 공과금이 모두 포함되어 있어 따로 청구되지 않습니다.
+              방 타입에 따라 월 43~53만 원이며, 정확한 금액은 남은 방과 계약 기간을 확인해 안내해 드립니다.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-2" id="q2">
+              모든 방에 개인 화장실이 있나요?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-2" role="region" aria-labelledby="q2" hidden>
+              네, <strong>전 객실</strong>에 개인 화장실과 샤워실이 방 안에 있습니다. 공용 화장실을 함께 쓰지 않습니다.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-3" id="q3">
+              1주·2주만 짧게 지낼 수 있나요?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-3" role="region" aria-labelledby="q3" hidden>
+              네, <strong>단기 1주부터</strong> 입실하실 수 있습니다. 출장·교육·인턴 등 일정에 맞춰 기간과 요금을 안내해 드립니다.
+              최소 계약은 1개월이고, 2개월 선불 입실 시 첫 달 1만 원 할인을 드립니다.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-4" id="q4">
+              외국인도 입실하고 서류를 받을 수 있나요?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-4" role="region" aria-labelledby="q4" hidden>
+              네, 외국인 입실이 가능하며 <strong>외국인등록</strong>과 <strong>실거주확인서</strong> 발급을 도와드리고 있습니다.
+              필요한 서류는 입실 전에 미리 말씀해 주시면 준비를 도와드립니다.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-5" id="q5">
+              방을 직접 보고 정할 수 있나요?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-5" role="region" aria-labelledby="q5" hidden>
+              네, <strong>무료 룸투어</strong>로 직접 방을 보시고 정하실 수 있습니다. 룸투어 예약이나 전화·카카오톡으로 희망하시는 날짜를 알려 주시면 안내해 드립니다.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-6" id="q6">
+              엘리베이터가 있나요?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-6" role="region" aria-labelledby="q6" hidden>
+              엘리베이터는 없습니다. 건물 2·3·4층을 계단으로 이용하십니다. 층은 룸투어 때 직접 보시고 고르실 수 있습니다.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-7" id="q7">
+              주차할 수 있나요?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-7" role="region" aria-labelledby="q7" hidden>
+              건물 안에 전용 주차 공간은 없습니다. 신도림역 2번 출구에서 도보 약 6분(562m)이라 대중교통 이용을 권해 드립니다.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-8" id="q8">
+              계약은 어떻게 하나요?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-8" role="region" aria-labelledby="q8" hidden>
+              방을 보시고 결정하시면 <strong>비대면 전자계약서</strong>로 계약하실 수 있습니다. 휴대폰으로 서명하고 계약서 PDF를 바로 받으실 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- ===== CTA ===== -->
+    <section style="padding-top:40px">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>방이 남았는지 먼저 확인해 보세요</h2>
+            <p>남은 방과 일정을 확인해 드리고, 원하시면 무료 룸투어로 안내해 드립니다.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="https://open.kakao.com/o/srvdXvVi" data-reserve class="btn btn-accent">룸투어 예약하기</a>
+            <a href="https://talk.naver.com/w667yw5" target="_blank" rel="noopener" class="btn btn-ghost">네이버 톡톡</a>
+            <a href="tel:010-5825-4303" class="btn btn-ghost">전화 문의</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Location ===== -->
+    <section id="location">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">오시는 길</span>
+          <h2 class="section-title">신도림역 고시원 일룸스테이 오시는 길</h2>
+          <p class="section-desc">신도림역 2번 출구에서 도보 약 6분입니다. 룸투어는 예약 후 방문해 주세요.</p>
+        </div>
+        <div class="location-box">
+          <div class="loc-body">
+            <div class="loc-rows">
+              <div class="loc-row">
+                <div class="loc-label">주소</div>
+                <div class="loc-val">서울특별시 영등포구 도영로7길 4 (2·3·4층)</div>
+              </div>
+              <div class="loc-row">
+                <div class="loc-label">지하철</div>
+                <div class="loc-val">1·2호선 신도림역 2번 출구 도보 약 6분 (562m)</div>
+              </div>
+              <div class="loc-row">
+                <div class="loc-label">전화</div>
+                <div class="loc-val"><a href="tel:010-5825-4303">010-5825-4303</a> · <a href="tel:0507-1357-2000">0507-1357-2000</a></div>
+              </div>
+              <div class="loc-row">
+                <div class="loc-label">카카오톡</div>
+                <div class="loc-val"><a href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener">오픈채팅 바로 연결</a></div>
+              </div>
+              <div class="loc-row">
+                <div class="loc-label">네이버 톡톡</div>
+                <div class="loc-val"><a href="https://talk.naver.com/w667yw5" target="_blank" rel="noopener">톡톡으로 문의하기</a></div>
+              </div>
+              <div class="loc-row">
+                <div class="loc-label">입주문의</div>
+                <div class="loc-val"><a href="./inquiry/">입주문의 폼 작성하기</a> · <a href="./contract/">전자계약서</a></div>
+              </div>
+            </div>
+            <div class="loc-actions">
+              <a href="https://open.kakao.com/o/srvdXvVi" data-reserve class="btn btn-accent">무료 룸투어 예약</a>
+              <a href="https://map.naver.com/p/entry/place/172369331" target="_blank" rel="noopener" class="btn btn-ghost">네이버 지도 보기</a>
+            </div>
+          </div>
+          <figure class="loc-photo" data-zoom>
+            <img src="images/entrance.jpg" alt="일룸스테이 신도림점 건물 출입구" loading="lazy" />
+            <figcaption>도영로7길 4 · 건물 출입구</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">일룸스테이 원룸텔 신도림점</div>
+          <div>서울특별시 영등포구 도영로7길 4 (2·3·4층) · <a href="tel:010-5825-4303">010-5825-4303</a></div>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/ilroom_stay/" target="_blank" rel="noopener">인스타그램 @ilroom_stay</a>
+          <a href="https://youtu.be/nXO01xHGP4Y" target="_blank" rel="noopener">유튜브</a>
+          <a href="https://m.blog.naver.com/1_roomstay" target="_blank" rel="noopener">네이버 블로그</a>
+          <a href="./inquiry/">입주문의</a>
+          <a href="./contract/">전자계약서</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        표시된 금액과 시설은 2026년 12월 기준이며, 방 타입과 계약 기간에 따라 달라질 수 있습니다. 정확한 내용은 상담으로 확인해 주세요.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile fixed bar -->
+  <div class="mobile-bar">
+    <a href="tel:010-5825-4303" class="mb-call">전화 연결</a>
+    <a href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener" class="mb-kakao">카카오톡 문의</a>
+    <a href="https://open.kakao.com/o/srvdXvVi" data-reserve class="mb-reserve">룸투어 예약</a>
+  </div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="맨 위로">↑</button>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <button class="lightbox-close" type="button" aria-label="닫기">×</button>
+    <img id="lightboxImg" alt="확대 사진" />
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         ★ 예약 링크는 아래 RESERVATION_URL 한 곳만 바꾸면
+           페이지 안의 모든 '룸투어 예약' 버튼에 함께 적용됩니다.
+           - 지금 기본값: 오픈카카오톡 (플레이스 예약 버튼과 같은 링크)
+           - 네이버 예약(booking.naver.com/...) 주소가 확정되면 이 값만 교체하세요.
+         ===================================================================== */
+      var RESERVATION_URL = 'https://open.kakao.com/o/srvdXvVi';
+
+      document.querySelectorAll('[data-reserve]').forEach(function (a) {
+        a.setAttribute('href', RESERVATION_URL);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
+      });
+
+      /* ---- 객실 타입 탭 ---- */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.room-tab'));
+
+      function selectTab(index) {
+        tabs.forEach(function (tab, i) {
+          var on = i === index;
+          var panel = document.getElementById(tab.getAttribute('aria-controls'));
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+          if (panel) panel.hidden = !on;
+        });
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+          selectTab(i);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+          if (next === null) return;
+          e.preventDefault();
+          selectTab(next);
+          tabs[next].focus();
+        });
+      });
+
+      /* ---- FAQ 아코디언 ---- */
+      document.querySelectorAll('.faq-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          var panel = document.getElementById(btn.getAttribute('aria-controls'));
+          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+          if (panel) panel.hidden = open;
+        });
+      });
+
+      /* ---- 사진 크게 보기 ---- */
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '확대 사진';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-zoom]').forEach(function (el) {
+        var img = el.tagName === 'IMG' ? el : el.querySelector('img');
+        if (!img) return;
+        el.addEventListener('click', function () {
+          openLightbox(img.currentSrc || img.src, img.alt);
+        });
+      });
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightboxImg) return; /* 사진 자체를 눌렀을 때는 닫지 않음 */
+        closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+
+      /* ---- 맨 위로 ---- */
+      var toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', function () {
+        toTop.classList.toggle('show', window.scrollY > 600);
+      }, { passive: true });
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

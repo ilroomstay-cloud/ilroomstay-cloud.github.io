@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>일룸스테이 입주문의</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<style>
+  :root{
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --blue-soft:#eff6ff;
+    --ink:#111827;
+    --ink-2:#374151;
+    --gray:#6b7280;
+    --gray-2:#9ca3af;
+    --line:#e5e7eb;
+    --line-2:#d1d5db;
+    --bg:#f3f4f6;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    background:#fff;
+    min-height:100vh;
+    padding-bottom:150px;
+    box-shadow:0 0 0 1px rgba(0,0,0,.02);
+  }
+  header.top{
+    padding:22px 20px 6px;
+    text-align:center;
+  }
+  header.top h1{
+    margin:0;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    color:#1f2937;
+  }
+  .body{padding:10px 20px 0;}
+  h2.step-title{
+    margin:14px 0 26px;
+    font-size:26px;
+    line-height:1.32;
+    font-weight:800;
+    letter-spacing:-.035em;
+    color:#111827;
+  }
+  .field{margin-bottom:24px;}
+  .field > label.lbl{
+    display:block;
+    margin-bottom:10px;
+    font-size:15px;
+    font-weight:700;
+    color:#111827;
+    letter-spacing:-.01em;
+  }
+  .req{color:var(--blue);margin-left:2px;}
+  input[type=text],input[type=tel],input[type=date],select,textarea{
+    width:100%;
+    height:56px;
+    padding:0 16px;
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    background:#fff;
+    color:#111827;
+    font-size:17px;
+    font-family:inherit;
+    outline:none;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  input[type=date]{
+    padding-right:12px;
+    color:#111827;
+  }
+  input::placeholder{color:#b6bcc6;}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue);}
+  select{
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    padding-right:44px;
+  }
+  .hint{
+    margin-top:8px;
+    font-size:14px;
+    color:var(--gray);
+    letter-spacing:-.01em;
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:10px;}
+  .pill{
+    height:48px;
+    padding:0 22px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#fff;
+    color:#374151;
+    font-size:15px;
+    font-weight:600;
+    font-family:inherit;
+    letter-spacing:-.01em;
+    cursor:pointer;
+    transition:border-color .12s,background .12s,color .12s;
+  }
+  .pill.on{
+    border-color:var(--blue);
+    background:var(--blue-soft);
+    color:var(--blue-dark);
+    font-weight:700;
+  }
+  .pill.wide{width:100%;text-align:left;border-radius:12px;padding-left:18px;}
+  .checkcard{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:18px 16px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:#fff;
+    cursor:pointer;
+  }
+  .checkcard .box{
+    flex:0 0 auto;
+    width:24px;height:24px;
+    margin-top:1px;
+    border:1.5px solid #c9cfd8;
+    border-radius:6px;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .12s,border-color .12s;
+  }
+  .checkcard .box svg{opacity:0;transition:opacity .1s;}
+  .checkcard.on .box{background:var(--blue);border-color:var(--blue);}
+  .checkcard.on .box svg{opacity:1;}
+  .checkcard .txt{font-size:16px;font-weight:700;letter-spacing:-.01em;color:#111827;}
+  .checkcard .sub{margin-top:4px;font-size:13px;font-weight:400;color:var(--gray-2);letter-spacing:-.01em;line-height:1.45;}
+  .link{
+    display:inline-block;
+    margin-top:10px;
+    font-size:14px;
+    font-weight:700;
+    color:var(--blue);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    cursor:pointer;
+  }
+  .notice{
+    padding:16px 18px;
+    border-radius:16px;
+    background:#f8fafc;
+    border:1px solid #eef2f7;
+    color:#4b5563;
+    font-size:14.5px;
+    line-height:1.65;
+    letter-spacing:-.01em;
+    margin-bottom:22px;
+  }
+  .roomcard{
+    position:relative;
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:20px 54px 20px 18px;
+    margin-bottom:12px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:#fff;
+    font-family:inherit;
+    cursor:pointer;
+    transition:border-color .12s,background .12s,box-shadow .12s;
+  }
+  .roomcard .t{font-size:17px;font-weight:800;color:#111827;letter-spacing:-.02em;}
+  .roomcard .d{margin-top:5px;font-size:14px;color:var(--gray);letter-spacing:-.01em;}
+  .roomcard .tick{
+    position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    width:26px;height:26px;border-radius:50%;
+    border:1.5px solid #dfe3e9;background:#fff;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .roomcard .tick svg{opacity:0;}
+  .roomcard.on{border-color:var(--blue);background:#fafcff;box-shadow:0 0 0 3px rgba(37,99,235,.08);}
+  .roomcard.on .tick{background:var(--blue);border-color:var(--blue);}
+  .roomcard.on .tick svg{opacity:1;}
+  /* 5개 방 타입 아래 별도 카톡 상담 버튼 */
+  .kakao-consult{
+    display:flex;align-items:center;justify-content:center;
+    margin-top:16px;padding:16px 14px;
+    border-radius:14px;
+    background:#FEE500;color:#191919;
+    font-size:16.5px;font-weight:800;letter-spacing:-.02em;
+    text-decoration:none;
+    box-shadow:0 2px 10px rgba(254,229,0,.42);
+  }
+  .kakao-consult:active{background:#f2d900;}
+  .extra{margin-top:10px;}
+  .hidden{display:none !important;}
+
+  /* footer buttons */
+  .footer{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    background:#fff;
+    border-top:1px solid #f1f3f6;
+    padding:12px 20px calc(14px + env(safe-area-inset-bottom));
+    z-index:20;
+  }
+  .footer .inner{max-width:480px;margin:0 auto;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;
+    height:56px;
+    border:none;border-radius:14px;
+    font-family:inherit;font-size:17px;font-weight:800;letter-spacing:-.02em;
+    cursor:pointer;
+    transition:background .12s,opacity .12s;
+  }
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:active{background:var(--blue-dark);}
+  .btn-primary:disabled{background:#cbd5e1;color:#fff;cursor:default;}
+  .btn{text-decoration:none;}
+  .btn-kakao{background:#FEE500;color:#191919;font-weight:800;}
+  .btn-kakao:active{background:#f2d900;}
+  .kakao-link{
+    display:block;width:100%;
+    margin:6px 0 0;padding:13px 12px;
+    text-align:center;
+    font-size:14px;font-weight:700;letter-spacing:-.01em;color:#4b5563;
+    text-decoration:none;
+    background:#f7f7f8;border:1px solid #eef0f2;border-radius:12px;
+  }
+  .kakao-link:active{background:#f1f2f4;}
+  .kakao-cap{margin:9px 0 0;font-size:12.5px;color:#9ca3af;letter-spacing:-.01em;}
+  .done-kakao{margin:20px 0 0;}
+  .btn-ghost{margin-top:8px;background:#f3f4f6;color:#374151;height:52px;font-weight:700;}
+  .btn-ghost:active{background:#e9ebef;}
+  .loading{display:inline-flex;align-items:center;gap:10px;}
+  .spinner{
+    width:18px;height:18px;border-radius:50%;
+    border:2.5px solid rgba(255,255,255,.45);
+    border-top-color:#fff;
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* modal */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(17,24,39,.45);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    z-index:50;
+    animation:fade .15s ease-out;
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{
+    width:100%;max-width:366px;
+    background:#fff;
+    border-radius:24px;
+    padding:30px 22px 22px;
+    text-align:center;
+    box-shadow:0 24px 60px rgba(15,23,42,.28);
+    animation:pop .16s ease-out;
+  }
+  @keyframes pop{from{transform:scale(.96);opacity:.6}to{transform:scale(1);opacity:1}}
+  .emblem{
+    width:64px;height:64px;border-radius:50%;
+    background:#facc15;
+    margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:34px;font-weight:800;color:#fff;line-height:1;
+  }
+  .modal h3{
+    margin:0 0 10px;
+    font-size:22px;font-weight:800;letter-spacing:-.03em;color:#111827;
+  }
+  .modal p{
+    margin:0 0 18px;
+    font-size:15px;color:#4b5563;line-height:1.6;letter-spacing:-.01em;
+  }
+  .summary{
+    text-align:left;
+    background:#f3f4f6;
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:18px;
+  }
+  .summary .row{display:flex;align-items:baseline;gap:14px;padding:5px 0;}
+  .summary .row .k{flex:0 0 62px;font-size:14.5px;color:#6b7280;}
+  .summary .row .v{flex:1;font-size:15.5px;font-weight:800;color:#111827;letter-spacing:-.01em;word-break:break-all;}
+  .modal .btn{height:54px;}
+  .policy{text-align:left;}
+  .policy h4{margin:0 0 6px;font-size:14.5px;font-weight:800;color:#111827;}
+  .policy p{margin:0 0 14px;font-size:14px;color:#4b5563;line-height:1.6;}
+  .policy .close{
+    width:100%;height:50px;border:none;border-radius:12px;background:#f3f4f6;color:#374151;
+    font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+  }
+
+  /* done */
+  .done{text-align:center;padding:36px 0 10px;}
+  .done .badge{
+    width:88px;height:88px;border-radius:50%;
+    background:#dcfce7;margin:0 auto 22px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .done h2{margin:0 0 12px;font-size:27px;font-weight:800;letter-spacing:-.035em;}
+  .done p{margin:0 0 26px;font-size:16px;color:#4b5563;letter-spacing:-.01em;}
+  .receipt{border-top:1px solid #eef0f3;padding-bottom:6px;}
+  .receipt .row{
+    display:flex;align-items:flex-start;gap:16px;
+    padding:15px 0;
+    border-bottom:1px solid #eef0f3;
+    text-align:left;
+  }
+  .receipt .row .k{flex:0 0 108px;font-size:15.5px;color:#4b5563;letter-spacing:-.01em;}
+  .receipt .row .v{flex:1;text-align:right;font-size:15.5px;font-weight:800;color:#111827;letter-spacing:-.01em;word-break:break-all;}
+  .done .foot{margin:20px 0 4px;font-size:13.5px;color:#9ca3af;text-align:left;letter-spacing:-.01em;line-height:1.6;}
+  .err{color:#dc2626;font-size:14px;font-weight:700;margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>일룸스테이 입주문의</h1></header>
+
+  <!-- STEP 1 -->
+  <section class="body" id="step1">
+    <h2 class="step-title">고객님의 기본정보를 입력해주세요</h2>
+
+    <div class="field">
+      <label class="lbl" for="name">고객님 성함<span class="req">*</span></label>
+      <input type="text" id="name" placeholder="성함을 입력해 주세요" autocomplete="name">
+    </div>
+
+    <div class="field">
+      <span class="lbl">고객님 성별<span class="req">*</span></span>
+      <div class="pills" id="genderPills">
+        <button type="button" class="pill" data-g="여">여</button>
+        <button type="button" class="pill" data-g="남">남</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="checkcard" id="foreignCard" role="checkbox" aria-checked="false" tabindex="0">
+        <span class="box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <div>
+          <div class="txt">외국인이에요 — 한국 휴대폰 번호가 없어요</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="contact">고객님 연락처<span class="req">*</span></label>
+      <input type="tel" id="contact" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+      <div class="hint" id="contactHint">카카오톡이나 문자로 연락드려요.</div>
+    </div>
+
+    <div class="field">
+      <div class="checkcard" id="agreeCard" role="checkbox" aria-checked="false" tabindex="0">
+        <span class="box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <div>
+          <div class="txt">개인정보 수집·이용에 동의합니다<span class="req">*</span></div>
+          <div class="sub">I agree to the collection and use of my personal information</div>
+          <span class="link" id="policyOpen">동의 내용 보기</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="body hidden" id="step2">
+    <h2 class="step-title">원하시는 방 타입을 선택해주세요</h2>
+    <div class="notice">
+      일룸스테이 원룸텔 신도림점(신도림역 2번 출구 도보 6분)의 전 객실은 개인 화장실·샤워실·에어컨·냉장고·TV가 완비되어 있습니다.
+    </div>
+    <div id="roomList"></div>
+    <a class="kakao-consult" id="kakaoConsult" href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener noreferrer">💬 카톡으로 먼저 상담하기</a>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="body hidden" id="step3">
+    <h2 class="step-title">언제, 얼마나 지내실 계획인가요?</h2>
+
+    <div class="field">
+      <label class="lbl" for="moveIn">입주 희망 날짜<span class="req">*</span></label>
+      <input type="date" id="moveIn">
+      <div class="pills" id="moveInAnytimeWrap" style="margin-top:10px;">
+        <button type="button" class="pill" id="moveInAnytime">아무때나 상관없음</button>
+      </div>
+      <div class="hint" id="moveInHint">날짜가 정해지지 않았다면 ‘아무때나 상관없음’을 눌러 주세요.</div>
+    </div>
+
+    <div class="field">
+      <span class="lbl">희망 계약기간<span class="req">*</span></span>
+      <div class="pills" id="periodPills"></div>
+      <div class="extra hidden" id="periodEtcWrap">
+        <input type="text" id="periodEtc" placeholder="희망 기간을 입력해 주세요 (예: 5개월)">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="tourDate">룸투어 희망 날짜·시간<span class="req">*</span></label>
+      <input type="date" id="tourDate">
+      <select id="tourTime" style="margin-top:10px;">
+        <option value="">희망 시간대를 선택해 주세요</option>
+        <option>오전 10시~12시</option>
+        <option>낮 12시~오후 2시</option>
+        <option>오후 2시~4시</option>
+        <option>오후 4시~6시</option>
+        <option>저녁 6시~8시</option>
+      </select>
+      <div class="hint">방문하실 날짜와 시간대를 골라 주세요. 룸투어 후 입주를 결정하실 수 있어요.</div>
+    </div>
+
+    <div class="field">
+      <span class="lbl">직업<span class="req">*</span></span>
+      <div class="pills" id="jobPills"></div>
+      <div class="extra hidden" id="jobEtcWrap">
+        <input type="text" id="jobEtc" placeholder="직업을 입력해 주세요">
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lbl">일룸스테이를 어떻게 찾아오셨어요?<span class="req">*</span></span>
+      <div class="pills" id="routePills"></div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="body hidden" id="step4">
+    <div class="done">
+      <div class="badge">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>문의가 접수됐어요</h2>
+      <p>담당자가 확인한 뒤 카카오톡으로 먼저 연락드려요.</p>
+    </div>
+    <div class="receipt" id="receipt"></div>
+    <a class="btn btn-kakao done-kakao" href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener noreferrer">💬 카카오톡 오픈채팅 바로가기</a>
+    <div class="foot">문의 내용은 담당자만 볼 수 있어요. 잘못 보내셨다면 카카오톡 채팅으로 알려 주세요.</div>
+  </section>
+</div>
+
+<!-- footer buttons -->
+<div class="footer" id="footer">
+  <div class="inner" id="footerInner"></div>
+</div>
+
+<script>
+(function(){
+  var ROOMS = [
+    {id:'Stype (방음 독립Room)', d:'가격 변동 (상담 시 안내)'},
+    {id:'A타입 (외창 넓은방)', d:'월 490,000 ~ 530,000원'},
+    {id:'B타입 (외창 쾌적형)', d:'월 470,000 ~ 490,000원'},
+    {id:'C타입 (내창 실속형)', d:'월 430,000 ~ 450,000원'},
+    {id:'단기 입실 (1주·2주)', d:'가격 변동 (상담 시 안내)'}
+  ];
+  var PERIODS = ['1개월','2개월','3개월','4개월','6개월','1년','미정','기타 (직접 입력)'];
+  var JOBS = ['대학생','회사원','프리랜서','수험생','구직중','대학원생','자영업','기타 (직접 입력)'];
+  var ROUTES = ['네이버 검색','네이버 지도','네이버 블로그','인스타그램','고방','지인 추천','기타'];
+
+  var S = {
+    step: 1,
+    name:'', gender:'', foreign:false, contact:'', agree:false,
+    room:'',
+    moveIn:'', period:'', periodEtc:'', tour:'투어 희망', tourDate:'', tourTime:'', anytime:false,
+    job:'', jobEtc:'', route:'',
+    sending:false, sent:false
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fn = function(n){ return n<10 ? '0'+n : ''+n; };
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear()+'-'+fn(d.getMonth()+1)+'-'+fn(d.getDate());
+  }
+  function prettyDate(v){
+    if(!v) return '-';
+    var p = String(v).split('-');
+    if(p.length!==3) return v;
+    return parseInt(p[1],10)+'월 '+parseInt(p[2],10)+'일';
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* ---------- step 1 ---------- */
+  $('name').addEventListener('input', function(){ S.name = this.value.trim(); });
+
+  var genderBtns = $('genderPills').querySelectorAll('.pill');
+  Array.prototype.forEach.call(genderBtns, function(b){
+    b.addEventListener('click', function(){
+      S.gender = b.getAttribute('data-g');
+      Array.prototype.forEach.call(genderBtns, function(x){ x.classList.toggle('on', x===b); });
+    });
+  });
+
+  var foreignCard = $('foreignCard');
+  function setForeign(on){
+    S.foreign = on;
+    foreignCard.classList.toggle('on', on);
+    foreignCard.setAttribute('aria-checked', on?'true':'false');
+    var c = $('contact');
+    if(on){
+      c.placeholder = '카카오톡 ID 또는 연락 가능한 번호';
+      $('contactHint').textContent = '카카오톡 ID나 연락 가능한 번호를 남겨 주세요.';
+      c.setAttribute('inputmode','text');
+    }else{
+      c.placeholder = '010-0000-0000';
+      $('contactHint').textContent = '카카오톡이나 문자로 연락드려요.';
+      c.setAttribute('inputmode','tel');
+      c.value = formatPhone(c.value);
+      S.contact = c.value;
+    }
+  }
+  foreignCard.addEventListener('click', function(e){
+    if(e.target.closest('#policyOpen')) return;
+    setForeign(!S.foreign);
+  });
+  foreignCard.addEventListener('keydown', function(e){
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); setForeign(!S.foreign); }
+  });
+
+  function formatPhone(v){
+    var d = String(v||'').replace(/[^0-9]/g,'');
+    if(!d) return '';
+    if(d.length<=3) return d;
+    if(d.length<=7){
+      if(d.length===4) return d.slice(0,3)+'-'+d.slice(3);
+      return d.slice(0,3)+'-'+d.slice(3,4)+d.slice(4);
+    }
+    if(d.length<=11){
+      if(d.length<=10) return d.slice(0,3)+'-'+d.slice(3, d.length-4)+'-'+d.slice(d.length-4);
+      return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7,11);
+    }
+    return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7,11);
+  }
+  $('contact').addEventListener('input', function(){
+    if(S.foreign){ S.contact = this.value.trim(); return; }
+    var pos = this.selectionStart;
+    var before = this.value.length;
+    this.value = formatPhone(this.value);
+    S.contact = this.value;
+    try{
+      var diff = this.value.length - before;
+      this.setSelectionRange(pos+diff, pos+diff);
+    }catch(e){}
+  });
+
+  var agreeCard = $('agreeCard');
+  function setAgree(on){
+    S.agree = on;
+    agreeCard.classList.toggle('on', on);
+    agreeCard.setAttribute('aria-checked', on?'true':'false');
+  }
+  agreeCard.addEventListener('click', function(e){
+    if(e.target.closest('#policyOpen')) return;
+    setAgree(!S.agree);
+  });
+  agreeCard.addEventListener('keydown', function(e){
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); setAgree(!S.agree); }
+  });
+  $('policyOpen').addEventListener('click', function(e){
+    e.stopPropagation();
+    openPolicy();
+  });
+
+  /* ---------- step 2 ---------- */
+  var roomList = $('roomList');
+  ROOMS.forEach(function(r,i){
+    var b = document.createElement('button');
+    b.type='button';
+    b.className = 'roomcard';
+    b.setAttribute('data-i', i);
+    b.setAttribute('role','button');
+    b.setAttribute('tabindex','0');
+    b.setAttribute('aria-pressed','false');
+    b.innerHTML = '<div class="t">'+esc(r.id)+'</div><div class="d">'+esc(r.d)+'</div>'+
+      '<span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+    function pickRoom(){
+      S.room = r.id;
+      Array.prototype.forEach.call(roomList.children, function(x){
+        x.classList.toggle('on', x===b);
+        x.setAttribute('aria-pressed', x===b ? 'true' : 'false');
+      });
+      renderFooter();
+    }
+    b.addEventListener('click', function(){ pickRoom(); });
+    b.addEventListener('keydown', function(e){
+      if(e.key===' '||e.key==='Enter'){ e.preventDefault(); pickRoom(); }
+    });
+    roomList.appendChild(b);
+  });
+
+  /* ---------- step 3 ---------- */
+  function buildPills(host, items, key, onPick, attr){
+    host.innerHTML='';
+    items.forEach(function(v){
+      var b=document.createElement('button');
+      b.type='button'; b.className='pill'; b.textContent=v;
+      if(attr) b.setAttribute(attr, v);
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(host.children, function(x){ x.classList.toggle('on', x===b); });
+        onPick(v, b);
+      });
+      host.appendChild(b);
+    });
+  }
+  buildPills($('periodPills'), PERIODS, 'period', function(v){
+    S.period = v;
+    var etc = (v==='기타 (직접 입력)');
+    $('periodEtcWrap').classList.toggle('hidden', !etc);
+    if(etc){ setTimeout(function(){ $('periodEtc').focus(); }, 50); }
+    else { S.periodEtc=''; $('periodEtc').value=''; }
+  });
+  $('periodEtc').addEventListener('input', function(){ S.periodEtc = this.value.trim(); });
+
+  /* 룸투어는 항상 희망 — '투어 비희망' 선택지 없이 날짜·시간만 받습니다. */
+  S.tour = '투어 희망';
+  $('tourDate').addEventListener('change', function(){ S.tourDate = this.value; });
+  $('tourTime').addEventListener('change', function(){ S.tourTime = this.value; });
+
+  buildPills($('jobPills'), JOBS, 'job', function(v){
+    S.job = v;
+    var etc = (v==='기타 (직접 입력)');
+    $('jobEtcWrap').classList.toggle('hidden', !etc);
+    if(etc){ setTimeout(function(){ $('jobEtc').focus(); }, 50); }
+    else { S.jobEtc=''; $('jobEtc').value=''; }
+  });
+  $('jobEtc').addEventListener('input', function(){ S.jobEtc = this.value.trim(); });
+
+  buildPills($('routePills'), ROUTES, 'route', function(v){ S.route = v; });
+
+  $('moveIn').value = '';
+  $('moveIn').min = todayStr();
+  $('tourDate').min = todayStr();
+
+  /* 입주 희망 날짜: 날짜를 고르거나 '아무때나 상관없음' 중 하나 */
+  var anytimeBtn = $('moveInAnytime');
+  function setAnytime(on){
+    S.anytime = on;
+    anytimeBtn.classList.toggle('on', on);
+    if(on) $('moveIn').value = '';
+    S.moveIn = on ? '아무때나 상관없음' : '';
+  }
+  anytimeBtn.addEventListener('click', function(){ setAnytime(!S.anytime); });
+  $('moveIn').addEventListener('change', function(){
+    var v = this.value;
+    if(v){
+      S.anytime = false;
+      anytimeBtn.classList.remove('on');
+      S.moveIn = v;
+    }else{
+      S.moveIn = S.anytime ? '아무때나 상관없음' : '';
+    }
+  });
+  $('tourDate').addEventListener('change', function(){ S.tourDate = this.value; });
+
+  /* ---------- footer ---------- */
+  function go(step){
+    S.step = step;
+    ['step1','step2','step3','step4'].forEach(function(id){
+      $(id).classList.toggle('hidden', id !== 'step'+step);
+    });
+    $('footer').classList.toggle('hidden', step===4);
+    window.scrollTo(0,0);
+    renderFooter();
+  }
+
+  function renderFooter(){
+    var html='';
+    if(S.step===1){
+      html = '<button class="btn btn-primary" id="nextBtn">다음</button>';
+    }else if(S.step===2){
+      var on = !!S.room;
+      html = '<button class="btn btn-primary" id="nextBtn"'+(on?'':' disabled')+'>'+(on?'다음':'방 타입을 골라 주세요')+'</button>'+
+             '<button class="btn btn-ghost" id="prevBtn">이전</button>';
+    }else if(S.step===3){
+      html = '<button class="btn btn-primary" id="submitBtn">'+(S.sending?'<span class="loading"><span class="spinner"></span>접수 중이에요</span>':'문의 보내기')+'</button>'+
+             '<button class="btn btn-ghost" id="prevBtn">이전</button>';
+    }
+    var inner = $('footerInner');
+    inner.innerHTML = html;
+    var nb = $('nextBtn');
+    if(nb) nb.addEventListener('click', function(){
+      if(S.step===1){
+        if(!validate1()) return;
+        go(2);
+      }else{
+        go(3);
+      }
+    });
+    var pb = $('prevBtn');
+    if(pb) pb.addEventListener('click', function(){ go(S.step-1); });
+    var sb = $('submitBtn');
+    if(sb) sb.addEventListener('click', function(){
+      if(S.sending) return;
+      if(!validate3()) return;
+      openConfirm();
+    });
+  }
+
+  function markErr(el, msg){
+    el.style.borderColor = '#dc2626';
+    if(el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.focus({preventScroll:true});
+    flash(msg);
+    setTimeout(function(){ el.style.borderColor=''; }, 1600);
+  }
+  var toastTimer=null;
+  function flash(msg){
+    var t = $('toastMsg');
+    if(!t){
+      t = document.createElement('div');
+      t.id='toastMsg';
+      t.style.cssText='position:fixed;left:50%;bottom:132px;transform:translateX(-50%);background:#111827;color:#fff;'+
+        'font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;z-index:70;max-width:86%;text-align:center;'+
+        'box-shadow:0 10px 24px rgba(0,0,0,.22);opacity:0;transition:opacity .15s;';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    requestAnimationFrame(function(){ t.style.opacity='1'; });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.style.opacity='0'; }, 2200);
+  }
+
+  function validate1(){
+    if(!S.name){ markErr($('name'), '성함을 입력해 주세요'); return false; }
+    if(!S.gender){ flash('성별을 선택해 주세요'); return false; }
+    if(!S.contact){ markErr($('contact'), S.foreign?'카카오톡 ID 또는 연락번호를 입력해 주세요':'연락처를 입력해 주세요'); return false; }
+    if(!S.foreign && !/^01[0-9]-?[0-9]{3,4}-?[0-9]{4}$/.test(S.contact.replace(/\s/g,''))){
+      markErr($('contact'), '휴대폰 번호를 정확히 입력해 주세요'); return false;
+    }
+    if(!S.agree){ flash('개인정보 수집·이용에 동의해 주세요'); return false; }
+    return true;
+  }
+  function validate3(){
+    if(!S.moveIn){ markErr($('moveIn'), '입주 희망 날짜를 선택해 주세요'); return false; }
+    if(!S.period){ flash('희망 계약기간을 선택해 주세요'); return false; }
+    if(S.period==='기타 (직접 입력)' && !S.periodEtc){ markErr($('periodEtc'), '희망 기간을 입력해 주세요'); return false; }
+    if(!S.tourDate){ markErr($('tourDate'), '룸투어 희망 날짜를 선택해 주세요'); return false; }
+    if(!S.tourTime){ markErr($('tourTime'), '룸투어 희망 시간대를 선택해 주세요'); return false; }
+    if(!S.job){ flash('직업을 선택해 주세요'); return false; }
+    if(S.job==='기타 (직접 입력)' && !S.jobEtc){ markErr($('jobEtc'), '직업을 입력해 주세요'); return false; }
+    if(!S.route){ flash('유입 경로를 선택해 주세요'); return false; }
+    return true;
+  }
+
+  /* ---------- popups ---------- */
+  function closeModal(){
+    var o = document.querySelector('.overlay');
+    if(o) o.parentNode.removeChild(o);
+  }
+  function buildOverlay(innerHtml, dismissible){
+    var o = document.createElement('div');
+    o.className='overlay';
+    o.innerHTML = '<div class="modal">'+innerHtml+'</div>';
+    if(dismissible) o.addEventListener('click', function(e){ if(e.target===o) closeModal(); });
+    document.body.appendChild(o);
+    return o;
+  }
+
+  function openPolicy(){
+    var o = buildOverlay(
+      '<div class="policy">'+
+        '<h3 style="text-align:center;margin-bottom:16px;">개인정보 수집·이용 동의</h3>'+
+        '<h4>수집·이용 목적</h4><p>입주 문의 접수, 상담 및 안내 연락</p>'+
+        '<h4>수집 항목</h4><p>성함, 성별, 연락처, 희망 방 타입, 입주 희망일, 희망 계약기간, 룸투어 희망 날짜·시간, 직업, 유입 경로</p>'+
+        '<h4>보유·이용 기간</h4><p>문의 대응 완료 후 1년간 보관한 뒤 파기합니다.</p>'+
+        '<h4>동의를 거부할 권리</h4><p>동의하지 않을 수 있으며, 이 경우 입주 문의 접수가 제한됩니다.</p>'+
+        '<button class="close" id="policyClose">닫기</button>'+
+      '</div>', true);
+    o.querySelector('#policyClose').addEventListener('click', closeModal);
+  }
+
+  var pending = null;
+  function openConfirm(){
+    pending = {
+      name: S.name,
+      gender: S.gender,
+      foreign: S.foreign,
+      contact: S.contact,
+      room: S.room,
+      moveIn: S.moveIn,
+      period: S.period==='기타 (직접 입력)' ? S.periodEtc : S.period,
+      tour: S.tour,
+      tourDate: (S.tour==='투어 희망') ? (prettyDate(S.tourDate)+' '+S.tourTime) : '',
+      job: S.job==='기타 (직접 입력)' ? S.jobEtc : S.job,
+      route: S.route,
+      agree: true
+    };
+    var o = buildOverlay(
+      '<div class="emblem">!</div>'+
+      '<h3>카카오톡 채팅에 꼭 남겨 주세요</h3>'+
+      '<p>접수 후 반드시 카카오톡 채팅에 접수하신 방 타입, 이름, 연락처를 남겨 주세요.</p>'+
+      '<div class="summary">'+
+        '<div class="row"><span class="k">방 타입</span><span class="v">'+esc(S.room)+'</span></div>'+
+        '<div class="row"><span class="k">이름</span><span class="v">'+esc(S.name)+'</span></div>'+
+        '<div class="row"><span class="k">연락처</span><span class="v">'+esc(S.contact)+'</span></div>'+
+      '</div>'+
+      '<a class="btn btn-kakao" id="confirmKakao" href="https://open.kakao.com/o/srvdXvVi" target="_blank" rel="noopener noreferrer">💬 카카오톡 오픈채팅 바로 열기</a>'+
+      '<div class="kakao-cap">누르면 접수도 함께 완료되고 카톡방이 열려요.</div>'+
+      '<button class="btn btn-primary" id="confirmSend" style="margin-top:14px;">확인</button>', true);
+    o.querySelector('#confirmSend').addEventListener('click', function(){
+      if(S.sending) return;
+      closeModal();
+      send();
+    });
+    o.querySelector('#confirmKakao').addEventListener('click', function(){
+      if(S.sending) return;
+      send();
+      setTimeout(closeModal, 0);
+    });
+  }
+
+  /* ---------- submit ---------- */
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw0yHI2S3z6KHzhDj4XF_huMdxH_fpNq9LOHJCaWVpoA3L8mX5bEtXLXzMwZNlGak2m/exec';
+
+  /* ---------- 2단계 카톡 먼저 상담 ----------
+     1단계 정보를 먼저 접수(시트 1행 + 메일)한 뒤 카톡방을 엽니다.
+     <a>의 기본 동작(target="_blank")을 막지 않아 클릭 즉시 새 탭이 열리고(모바일 팝업 차단 없음),
+     전송은 keepalive fetch로 보내 페이지가 바뀌어도 끊기지 않게 합니다. */
+  var KAKAO_SENT_KEY = 'ilr_kakao_consult_sent';
+  var kakaoSentMem = {};
+  function kakaoSentKeys(){
+    try{ return JSON.parse(sessionStorage.getItem(KAKAO_SENT_KEY) || '[]') || []; }catch(e){ return []; }
+  }
+  function kakaoAlreadySent(k){
+    if(kakaoSentMem[k]) return true;
+    try{ return kakaoSentKeys().indexOf(k) >= 0; }catch(e){ return false; }
+  }
+  function kakaoMarkSent(k){
+    kakaoSentMem[k] = true;
+    try{
+      var a = kakaoSentKeys();
+      if(a.indexOf(k) < 0){ a.push(k); sessionStorage.setItem(KAKAO_SENT_KEY, JSON.stringify(a)); }
+    }catch(e){}
+  }
+  function kakaoPayload(){
+    return {
+      name: S.name,
+      gender: S.gender,
+      foreign: S.foreign,
+      contact: S.contact,
+      room: '카톡 먼저 상담',
+      moveIn: '카톡 상담 후 결정',
+      period: '-',
+      tour: '카톡 먼저 상담',
+      tourDate: '-',
+      job: '-',
+      route: '-',
+      agree: true
+    };
+  }
+  var kakaoConsult = $('kakaoConsult');
+  if(kakaoConsult) kakaoConsult.addEventListener('click', function(){
+    /* 1단계 값이 없으면 저장하지 않고 카톡만 엽니다 */
+    if(!S.name || !S.gender || !S.contact || !S.agree) return;
+    var key = S.name + '|' + S.contact;
+    if(kakaoAlreadySent(key)) return;
+    kakaoMarkSent(key);
+    try{
+      fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(kakaoPayload())
+      });
+    }catch(err){}
+  });
+
+  function send(){
+    if(S.sending) return;
+    S.sending = true;
+    renderFooter();
+    var payload = pending;
+    var finished = false;
+    var done = function(){
+      if(finished) return;
+      finished = true;
+      S.sending = false;
+      S.sent = true;
+      showDone(payload);
+    };
+    var fail = function(){
+      if(finished) return;
+      finished = true;
+      S.sending = false;
+      renderFooter();
+      alert('접수에 실패했어요. 잠시 후 다시 시도해 주세요.');
+    };
+    try{
+      fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(done, fail);
+    }catch(err){ fail(); }
+    setTimeout(function(){ if(!finished) fail(); }, 25000);
+  }
+
+  function resetAll(){S.step=1;S.name='';S.gender='';S.foreign=false;S.contact='';S.agree=false;S.room='';S.moveIn='';S.period='';S.periodEtc='';S.tour='투어 희망';S.tourDate='';S.tourTime='';S.job='';S.jobEtc='';S.route='';S.sending=false;S.sent=false;pending=null;$('name').value='';$('contact').value='';$('moveIn').value='';S.anytime=false;$('tourDate').value='';$('periodEtc').value='';$('jobEtc').value='';$('tourTime').value='';Array.prototype.forEach.call(document.querySelectorAll('.pill.on'),function(el){el.classList.remove('on');});Array.prototype.forEach.call(document.querySelectorAll('.roomcard.on'),function(el){el.classList.remove('on');});$('periodEtcWrap').classList.add('hidden');$('jobEtcWrap').classList.add('hidden');setForeign(false);setAgree(false);$('receipt').innerHTML='';go(1);} function showDone(d){
+    var rows = [
+      ['성함', d.name],
+      ['성별', d.gender],
+      ['연락처', d.contact],
+      ['희망 방 타입', d.room],
+      ['입주 희망', prettyDate(d.moveIn)],
+      ['희망 계약기간', d.period],
+      ['투어 희망', d.tour==='투어 희망' ? '투어 희망' : '투어 비희망'],
+      ['희망 투어일', d.tourDate || '—'],
+      ['직업', d.job],
+      ['유입 경로', d.route],
+      ['개인정보 동의', '동의']
+    ];
+    $('receipt').innerHTML = rows.map(function(r){
+      return '<div class="row"><span class="k">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
+    }).join('');
+    go(4);
+    $('footer').classList.remove('hidden');
+    $('footerInner').innerHTML = '<button class="btn btn-ghost" id="againBtn" style="margin-top:0;">다시 해 보기</button>';
+    $('againBtn').addEventListener('click', function(){ resetAll(); window.scrollTo(0,0); });
+  }
+
+  go(1);
+})();
+</script>
+</body>
+</html>

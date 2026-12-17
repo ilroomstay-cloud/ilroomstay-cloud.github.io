@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>일룸 스테이 입실 계약서</title>
+<style>
+  :root{--navy:#1b2a4a;--blue:#2f5fd0;--line:#dfe3ea;--bg:#f4f6fa;--txt:#1c1f26;--sub:#6b7280;--red:#c62828}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-size:15px;line-height:1.5;padding-bottom:150px}
+  header.hd{background:var(--navy);color:#fff;padding:14px 18px}
+  header.hd .brand{font-weight:700;font-size:16px;letter-spacing:.5px}
+  header.hd .brand span{font-weight:400;font-size:12px;opacity:.75;margin-left:6px}
+  header.hd .addr{font-size:11.5px;opacity:.7;margin-top:3px}
+  .hero{padding:20px 18px 6px}
+  .hero h1{margin:0;font-size:22px;letter-spacing:-.5px}
+  .hero p{margin:6px 0 0;color:var(--sub);font-size:13px}
+  main{padding:0 12px}
+  .card{background:#fff;border-radius:14px;padding:16px 14px;margin:12px 0;box-shadow:0 1px 2px rgba(20,30,60,.06)}
+  .card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .card h2 .no{background:var(--navy);color:#fff;border-radius:7px;font-size:12px;padding:2px 8px;letter-spacing:.5px}
+  .card h2 .req{color:var(--red);font-size:11px;font-weight:600}
+  .row{display:flex;gap:10px;margin-bottom:12px}
+  .row>*{flex:1;min-width:0}
+  .fld{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+  .row .fld{margin-bottom:0}
+  label.lb{font-size:12.5px;color:#3b4354;font-weight:600}
+  label.lb i{color:var(--red);font-style:normal;margin-left:2px}
+  input[type=text],input[type=tel],input[type=number],input[type=date],textarea,select{
+    width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:15px;background:#fbfcfe;color:var(--txt);font-family:inherit}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(47,95,208,.10)}
+  input::placeholder{color:#aab1bd}
+  textarea{resize:vertical;min-height:52px}
+  .hint{font-size:11.5px;color:var(--sub);margin-top:-6px;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;background:#fbfcfe;color:#3b4354}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips input:checked+span{font-weight:700}
+  .chips label:has(input:checked){background:#e8efff;border-color:var(--blue);color:var(--blue);font-weight:700}
+  .terms{border:1px solid var(--line);border-radius:10px;background:#fafbfd;max-height:230px;overflow:auto;padding:12px 13px;font-size:12.5px;line-height:1.62;color:#333a47;-webkit-overflow-scrolling:touch}
+  .terms b{color:#111}
+  .terms .t{font-weight:700;font-size:13px;margin-bottom:6px;color:var(--navy)}
+  .terms ol{margin:0;padding-left:17px}
+  .terms li{margin-bottom:5px}
+  .terms .n{color:#5c6472;font-size:11.5px}
+  .terms .red{color:var(--red);font-weight:700}
+  .agree{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:11px 12px;background:#f2f6ff;border:1px solid #d6e2ff;border-radius:10px;font-size:13.5px;font-weight:600;color:#20325c}
+  .agree input{width:19px;height:19px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+  .sigwrap{position:relative;border:1.5px dashed #b9c4d8;border-radius:12px;background:#fff}
+  .sigwrap.active{border-color:var(--blue);border-style:solid}
+  canvas#pad{display:block;width:100%;height:190px;touch-action:none;border-radius:12px}
+  .sigph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b4bdcc;font-size:14px;pointer-events:none}
+  .sigbar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--sub)}
+  .sigbar button{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12.5px;color:#4a5263;font-family:inherit}
+  .prevwrap{position:relative;background:#eef1f6;border-radius:10px;padding:8px;overflow:hidden}
+  canvas#preview{display:block;width:100%;height:auto;background:#fff;border:1px solid #dde2ea;box-shadow:0 2px 8px rgba(20,30,60,.10)}
+  .prevnote{font-size:11.5px;color:var(--sub);margin-top:9px;line-height:1.55}
+  .prevload{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--sub);font-size:13px;border:1px solid #dde2ea}
+  .privacy{margin:12px 2px 20px;font-size:11.5px;line-height:1.6;color:var(--sub)}
+  .privacy b{color:#4a5263}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 12px calc(56px + env(safe-area-inset-bottom));backdrop-filter:blur(6px);z-index:20}
+  .bar button{width:100%;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:16.5px;font-weight:700;padding:15px;font-family:inherit;letter-spacing:.3px}
+  .bar button:disabled{opacity:.55}
+  .err{display:none;background:#fdecec;border:1px solid #f5c2c2;color:#a12626;border-radius:10px;padding:11px 12px;font-size:13px;margin:10px 2px}
+  .err.show{display:block}
+  #done{display:none;padding:28px 16px}
+  #done .ok{width:64px;height:64px;margin:6px auto 16px;border-radius:50%;background:#e8f5ec;color:#1f8a4c;display:flex;align-items:center;justify-content:center;font-size:34px}
+  #done h2{text-align:center;font-size:20px;margin:0 0 8px}
+  #done p{text-align:center;color:var(--sub);font-size:13.5px;margin:0 0 18px}
+  #done .sum{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(20,30,60,.06)}
+  #done .sum div{display:flex;justify-content:space-between;padding:7px 0;font-size:13.5px;border-bottom:1px solid #f1f3f7}
+  #done .sum div:last-child{border:0}
+  #done .sum span:first-child{color:var(--sub)}
+  #done a.pdf{display:block;text-align:center;text-decoration:none;background:var(--blue);color:#fff;border-radius:12px;padding:15px;font-weight:700;font-size:15.5px;margin-top:16px}
+  #done .small{text-align:center;font-size:11.5px;color:var(--sub);margin-top:12px;line-height:1.6}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:7px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="brand">일룸 스테이 <span>원룸텔 신도림점</span></div>
+  <div class="addr">서울시 영등포구 도영로 7길 4 (2층, 3층, 4층)</div>
+</header>
+
+<div id="formView">
+  <div class="hero">
+    <h1>입실 계약서</h1>
+    <p>내용을 확인하고 서명해 주시면, 원본 계약서에 그대로 기입된 전자계약서(PDF)가 발급됩니다.</p>
+  </div>
+
+  <main>
+    <section class="card">
+      <h2><span class="no">01</span>입실 정보 <span class="req">필수</span></h2>
+
+      <div class="row">
+        <div class="fld"><label class="lb" for="room">ROOM NO.<i>*</i></label><input id="room" type="text" inputmode="numeric" placeholder="예: 308"></div>
+        <div class="fld"><label class="lb" for="name">성명<i>*</i></label><input id="name" type="text" placeholder="성명"></div>
+      </div>
+
+      <div class="fld"><label class="lb" for="addr">본가 주소<i>*</i></label><input id="addr" type="text" placeholder="예: 서울 영등포구 도림로 00, 101동 1001호"></div>
+
+      <div class="fld"><label class="lb">직업<i>*</i></label>
+        <div class="chips" data-group="job">
+          <label><input type="radio" name="job" value="학생"><span>학생</span></label>
+          <label><input type="radio" name="job" value="시험준비"><span>시험준비</span></label>
+          <label><input type="radio" name="job" value="취업준비"><span>취업준비</span></label>
+          <label><input type="radio" name="job" value="휴식"><span>휴식</span></label>
+          <label><input type="radio" name="job" value="직장"><span>직장</span></label>
+        </div>
+      </div>
+
+      <div class="fld"><label class="lb" for="rrn1">주민등록번호<i>*</i></label>
+        <div class="row">
+          <input id="rrn1" type="tel" inputmode="numeric" maxlength="6" placeholder="생년월일 6자리">
+          <div style="flex:0 0 12px;display:flex;align-items:center;justify-content:center;color:#9aa2b1">-</div>
+          <input id="rrn2" type="tel" inputmode="numeric" maxlength="7" placeholder="뒤 7자리">
+        </div>
+      </div>
+      <div class="hint">외국인은 외국인등록번호를 적어 주세요. 계약 관리 목적으로만 사용합니다.</div>
+
+      <div class="fld"><label class="lb" for="start">입주 시작일<i>*</i></label><input id="start" type="date"></div>
+
+      <div class="fld"><label class="lb" for="end">퇴실 예정일 (선택)</label><input id="end" type="date">
+        <div style="font-size:11.5px;color:var(--sub)">퇴실일을 아직 모르시면 비워 두셔도 됩니다.</div>
+      </div>
+
+      <div class="fld"><label class="lb" for="phone">휴대폰<i>*</i></label><input id="phone" type="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+
+      <div class="fld"><label class="lb">비상연락망<i>*</i></label>
+        <div class="row">
+          <input id="emgPhone" type="tel" inputmode="tel" placeholder="번호">
+          <input id="emgName" type="text" placeholder="성명">
+          <input id="emgRel" type="text" placeholder="관계">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="fld"><label class="lb" for="rent">입실료<i>*</i></label><input id="rent" type="text" inputmode="numeric" placeholder="예: 490,000"></div>
+        <div class="fld"><label class="lb" for="deposit">보증금<i>*</i></label><input id="deposit" type="text" inputmode="numeric" placeholder="예: 150,000"></div>
+      </div>
+
+      <div class="fld"><label class="lb">지불방식<i>*</i></label>
+        <div class="chips" data-group="pay">
+          <label><input type="radio" name="pay" value="현금"><span>현금</span></label>
+          <label><input type="radio" name="pay" value="계좌이체"><span>계좌이체</span></label>
+          <label><input type="radio" name="pay" value="카드결제"><span>카드결제</span></label>
+        </div>
+      </div>
+
+      <div class="fld"><label class="lb">현금영수증<i>*</i></label>
+        <div class="chips" data-group="receipt">
+          <label><input type="radio" name="receipt" value="O"><span>발급 O</span></label>
+          <label><input type="radio" name="receipt" value="X"><span>발급 X</span></label>
+        </div>
+      </div>
+
+      <div class="fld" id="receiptPhoneWrap" style="display:none">
+        <label class="lb" for="receiptPhone">현금영수증 휴대폰번호</label>
+        <input id="receiptPhone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+        <div style="font-size:11.5px;color:var(--sub)">현금영수증 발급에 쓸 휴대폰번호입니다. (선택)</div>
+      </div>
+
+      <div class="fld"><label class="lb">방문경로<i>*</i></label>
+        <div class="chips" data-group="route">
+          <label><input type="radio" name="route" value="네이버검색"><span>네이버검색</span></label>
+          <label><input type="radio" name="route" value="지도검색"><span>지도검색</span></label>
+          <label><input type="radio" name="route" value="고방"><span>고방</span></label>
+          <label><input type="radio" name="route" value="기타"><span>기타</span></label>
+        </div>
+      </div>
+
+      <div class="fld" style="margin-bottom:2px"><label class="lb">본원 선택 이유<i>*</i></label>
+        <div class="chips" data-group="choice">
+          <label><input type="checkbox" name="choice" value="시설"><span>시설</span></label>
+          <label><input type="checkbox" name="choice" value="가격"><span>가격</span></label>
+          <label><input type="checkbox" name="choice" value="주변환경"><span>주변환경</span></label>
+          <label><input type="checkbox" name="choice" value="교통"><span>교통</span></label>
+          <label><input type="checkbox" name="choice" value="직장근처"><span>직장근처</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">Ⅰ</span>기본 입실 및 입실료 규정</h2>
+      <div class="terms">
+        <div class="t">Ⅰ. 기본 입실 및 입실료 규정</div>
+        <ol>
+          <li>본원은 1인 1실이 원칙이며, 최소 계약기간은 1개월로 한다. 이후 상호 합의하에 매 1개월씩 연장한다. (계약금은 본인의 사정으로 일체 환불이 불가하다)</li>
+          <li>입주민을 제외한 모든 외부인은 절대 출입금지이며, 부득이한 경우 반드시 사전에 본원에 연락한다.</li>
+          <li>1개월 이내 퇴실시에는 남은 기간 환불이 불가하다. (환불불가 해당조건-본인의 사정, 본원수칙 불이행, 원내생활 부적응)</li>
+          <li>입실료는 매월 선납으로 하며, 만료일 전에 입금한다. <span class="n">(예 : 10/14일 만료시 10/14일전에 입금, 지연시 패널티)</span></li>
+          <li>보증금은 시설 및 비품 파손이 없을 시, 방역비, 세탁비 및 청소비로 5만원을 제외하고 퇴실 후 5일 이내 환급된다.</li>
+          <li>현 입실료는 계약 당시 기준이며, 입실료는 인상 가능하다.</li>
+          <li>상기 입실료는 1개월 거주 기준이며, 1개월 미만 일일 연장시, 1일 단위 입실료는 3만원으로 선납한다.</li>
+        </ol>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree1"><span>위 규정을 확인하였으며 이에 동의합니다.</span></label>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">Ⅱ</span>입실료 환불 및 양도, 퇴실 규정</h2>
+      <div class="terms">
+        <div class="t">Ⅱ. 입실료 환불 및 양도, 퇴실 규정</div>
+        <ol>
+          <li>퇴실 시 20일 전에 본 원에 통보를 하여야 남은 일 수만큼 환불이 되며, 실제 퇴실을 그전에 하더라도 통보 후 20일 후에 퇴실 한 것으로 계산함.<br><span class="n">(예 : 10/30일 만기일의 경우, 10/10일에 퇴실 통보를 해야 하며, 그전에 퇴실을 해도 30일 퇴실로 간주함)</span><br><span class="n">(예 : 10/30일 만기일, 퇴실일 10/25일의 경우, 10/05일에 퇴실 통보 시 5일치 입실료를 환불함)</span></li>
+          <li>환불은 1개월 입실료를 기준으로 남은 일수를 제한다. (1개월 이상 거주 &amp; 20일전 통보에 한함)<br><span class="n">(예 : 방값이 50만원, 10일의 방세 환불이 필요할시, 1개월이 28일의 경우 50만원/28일 = 1일 방값으로 계산)</span></li>
+          <li>퇴실 통보 없이 만기일 퇴실시, 보증금은 반환이 없다.</li>
+          <li>만기일까지 입금이 안된 자는 짐이 있다라도, 퇴실한 것으로 보고, 관리자는 비밀번호를 변경 &amp; 짐을 임의 처분할 수 있다.</li>
+          <li>퇴실시, 입실자 부주의로 인한 분실, 파손시 변상한다. (도배, 장판, 가구, 리모콘, 변기, 세면대 막힘 등)</li>
+          <li>퇴실전, 퇴실절차에 따르며, 퇴실 완료후 본원에 통보한다. (퇴실완료 안내 미발송시 1일 만원 패널티)</li>
+        </ol>
+        <div class="red" style="margin-top:8px">* 새 입실자를 받기 위한 Room 청소, 관리, 홍보 후 입실까지 약 20일이 소요되기에 양해 부탁 드립니다.</div>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree2"><span>위 규정을 확인하였으며 이에 동의합니다.</span></label>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">Ⅲ</span>직권 퇴실 및 관리자 규정</h2>
+      <div class="terms">
+        <div class="t">Ⅲ. 직권 퇴실 및 관리자 규정</div>
+        <ol>
+          <li>직권 퇴실 : 규정 위반시 또는 소란을 피우는 자는 직권으로 퇴실 조치 할 수 있으며, 본 시설은 임대차보호법이 적용되는 주택이 아닌 다중이용업소로 퇴거 불응시 형법 319조 2항에 의거 퇴거 불응죄로 민형사상 책임을 물을 수 있다. 또한 퇴실 조치에 따르지 않을 경우, 입실자분 강제 개방 및 비번 변경, 입실자 물건을 본원 임의로 정리 처분할 수 있다.
+            <br>a. 원내 생활에 불편을 끼치는 음란, 소란, 소음, 흡연, 음주, 폭력, 절도 행위자. <span class="red">(전자담배포함 실내 흡연 발각 시 즉시 퇴실 조치되며, 도배 및 청소비 30만원이 청구된다.)</span>
+            <br>b. 외부인 동반 입실 및 숙박, 애완동물 반입 시, 정신질환 및 전염병 등 타인에게 위해를 끼치는 자.
+            <br>c. 공용 공간, 시설 사용에 질서를 지키지 않는 자. (쓰레기 분리 수거, 주방/세탁실 사용 질서 미준수 등)
+            <br>d. 소방 정기 점검 활동에 협조 하지 않거나 불응하는 자.
+            <br>e. 화재의 위험이 있는 전열기구(휴대용버너, 전기장판, 다리미, 전기포트, 촛불 등)를 반입 한 자.</li>
+          <li>관리자 권한 : 본원은 다중이용업에 해당되며, 시설 관리 및 소방 정기점검을 위한 활동을 할 수 있다.
+            <br>a. 정기 점검 및 소방점검을 위하여 사전 안내 후, 입실자의 답변이 없어도, Room 출입이 가능하다.
+            <br>b. 시설 및 소방 관리를 위하여 Room 이전을 요구 할 수 있다.</li>
+        </ol>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree3"><span>위 규정을 확인하였으며 이에 동의합니다.</span></label>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">Ⅳ</span>입실자 책임에 관한 규정</h2>
+      <div class="terms">
+        <div class="t">Ⅳ. 입실자 책임에 관한 규정</div>
+        <ol>
+          <li>입실자는 개인 물건(택배포함)은 본인이 관리하며, 분실 및 파손에 대한 책임은 본인에게 있다.<br><span class="n">* 개인 변기 및 하수구가 본인의 사유로 막힐 시에는 직접 원상복구의 책임이 있음</span></li>
+          <li>입실자는 공동 시설 및 실내물품을 파손, 분실 시, 복구 또는 배상을 한다. (스티커 및 벽지 손상 등)</li>
+          <li>입실자는 소방점검을 위한 활동 및 예방점검에 적극 협조 한다.</li>
+          <li>시설관리를 위한 소방점검 및 방역소독, 연락두절, 생사확인 등 필요시 관리인이 요청이 있을 때 방을 개방한다.</li>
+          <li>본원 관리를 위한 CCTV 촬영 및 보관에 동의 한다.</li>
+        </ol>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree4"><span>위 규정을 확인하였으며 이에 동의합니다.</span></label>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">서명</span>최종 서약 및 전자서명 <span class="req">필수</span></h2>
+      <div class="terms" style="max-height:none;text-align:center;line-height:1.75;font-size:13px">
+        입실자 본인은 비상구 위치확인 및 소방 교육을 받았음을 확인합니다.<br>
+        본원의 질서와 안전된 공동생활을 위해서 상기 규정을 충분히 확인하고 동의하며,<br>
+        위반시 규정에 의거 조치되더라도 어떠한 이의를 제기하지 않음을 서약합니다.
+      </div>
+      <label class="agree"><input type="checkbox" id="agreeFinal"><span>위 서약 내용에 동의하며, 아래에 자필 서명합니다.</span></label>
+      <div class="sigwrap" id="sigwrap" style="margin-top:12px">
+        <canvas id="pad"></canvas>
+        <div class="sigph" id="sigph">손가락으로 서명해 주세요</div>
+      </div>
+      <div class="sigbar"><span>서명은 계약서 Ⅰ·Ⅱ·Ⅲ·최종 서약 4곳에 동일하게 들어갑니다.</span><button type="button" id="clearSig">다시 쓰기</button></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">미리보기</span>발급될 계약서</h2>
+      <div class="prevwrap" id="prevwrap">
+        <canvas id="preview"></canvas>
+        <div class="prevload" id="prevload">계약서 양식을 불러오고 있습니다…</div>
+      </div>
+      <div class="prevnote">위 화면이 그대로 PDF로 만들어집니다. (A4 1장) 서명 전에도 입력한 내용이 바로 반영됩니다.</div>
+    </section>
+
+    <div class="privacy">
+      <b>개인정보 수집·이용 안내</b><br>
+      수집항목: 성명, 주민등록번호, 휴대전화번호, 비상연락처, 주소 · 수집목적: 입실 계약의 체결·이행 및 관리, 계약서 발급 · 보유기간: 계약 종료 후 5년<br>
+      동의를 거부할 권리가 있으며, 거부 시 입실 계약 체결이 어려울 수 있습니다. 입력하신 정보는 계약서 PDF 생성과 관리자 메일 발송 목적으로만 사용됩니다.
+    </div>
+  </main>
+</div>
+
+<div id="done">
+  <div class="ok">✓</div>
+  <h2>계약서가 접수되었습니다</h2>
+  <p id="doneMsg">전자계약서 PDF가 발급되어 관리자에게 전달되었습니다.</p>
+  <div class="sum">
+    <div><span>호실</span><b id="dRoom">-</b></div>
+    <div><span>성명</span><b id="dName">-</b></div>
+    <div><span>계약기간</span><b id="dPeriod">-</b></div>
+    <div><span>전송 상태</span><b id="dNo">-</b></div>
+  </div>
+  <a class="pdf" id="dLink" href="#" target="_blank">내 계약서 PDF 열기</a>
+  <div class="small">PDF는 저장 후 보관해 주세요. 관리자 메일로도 사본이 발송됩니다.</div>
+</div>
+
+<div class="bar" id="bar"><button id="submit">계약서 제출하기</button></div>
+<div class="err" id="errBox" style="position:fixed;left:12px;right:12px;bottom:150px;z-index:30;margin:0"></div>
+
+<script>
+var PREFILL = null;   /* 정적 페이지: 입력값은 아래 URL 파라미터로만 미리 채운다 */
+var TODAY = (function(){   /* 계약서에 찍히는 날짜: 한국 시간 기준 오늘 */
+  var d = new Date(Date.now() + 9 * 3600 * 1000);
+  var m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+  return d.getUTCFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+})();
+var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbzMKt7A1rVh9CipwAffh9Kqid8qPTMr0WAOYw0fBKkv08oE-KOV0A5nGCzxcTc2qa97/exec';
+
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- 계약서 원본 위에 얹는 값들의 위치 (1248 x 1770 기준) ---------- */
+  var PAGE_W = 1248, PAGE_H = 1770;
+  var FONT = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','NanumGothic',sans-serif";
+  var INK = '#111111';
+  var MARK = '#34459c';
+  var MARK_LW = 1.6;
+
+  var L = {
+    addr:{x:218,y:184,maxW:940},
+    name:{x:218,y:211,maxW:150},
+    rrn1:{x:287,y:238,maxW:78,al:'right'},
+    rrn2:{x:304,y:238,maxW:70},
+    sy:{x:578,y:238,maxW:56,al:'right'}, sm:{x:644,y:238,maxW:26,al:'right'}, sd:{x:710,y:238,maxW:26,al:'right'},
+    ey:{x:975,y:238,maxW:56,al:'right'}, em:{x:1041,y:238,maxW:26,al:'right'}, ed:{x:1107,y:238,maxW:26,al:'right'},
+    tel:{x:218,y:265,maxW:152},      /* 인쇄된 '010-  -' 틀을 지우고 번호 전체를 같은 크기로 그린다 */
+    emg:{x:585,y:265,maxW:200},
+    emgName:{x:845,y:265,maxW:112}, emgRel:{x:1018,y:265,maxW:150},
+    rent:{x:218,y:292,maxW:150},
+    deposit:{x:218,y:319,maxW:150},
+    room:{x:218,y:346,maxW:150},
+    receiptPhone:{x:1091,y:319,maxW:88},   /* 현영 휴대폰 칸(1088~1182) 안에 꽉 차게 */
+    date:{x:205,y:1668,maxW:230},
+    signerNameX:[592,582,576,583],
+    signerNameY:[628,977,1354,1668],
+    signerNameFs:24,
+    sig:[
+      {x:1080,y:594,w:98,h:56},
+      {x:1070,y:942,w:98,h:56},
+      {x:1058,y:1320,w:98,h:56},
+      {x:1071,y:1626,w:76,h:44}
+    ],
+    fs:20
+  };
+
+  var CHK = {
+    job:   {cy:204, size:18, items:[['학생',591],['시험준비',734],['취업준비',878],['휴식',984],['직장',1094]]},
+    route: {cy:285, size:18, items:[['네이버검색',648],['지도검색',801],['고방',916],['기타',1060]]},
+    choice:{cy:339, size:17, items:[['시설',591],['가격',697],['주변환경',840],['교통',946],['직장근처',1090]]}
+  };
+  var PAY_CY = 311.5, PAY_RY = 11.5;
+  var PAY_POS = {'현금':{cx:553,rx:24}, '계좌이체':{cx:633,rx:43}, '카드결제':{cx:731,rx:43}};
+  var RECEIPT_POS = {'O':{cx:900,rx:8}, 'X':{cx:940,rx:8.5}};
+  var RECEIPT_CY = 311.5, RECEIPT_RY = 8.5;
+
+  /* ---------- 배경(원본 계약서) ---------- */
+  var bg = null, bgReady = false, bgFailed = false;
+
+  (function loadBackground(){
+    var im = new Image();
+    im.onload = function(){ bg = im; bgReady = true; $('prevload').style.display = 'none'; drawPreview(); };
+    im.onerror = function(){ bgFailed = true; $('prevload').textContent = '계약서 양식을 표시하지 못했습니다. 새로고침 해 주세요.'; };
+    im.src = '/contract/contract_bg.jpg';   /* 주소가 /contract 이든 /contract/ 이든 항상 같은 파일 */
+  })();
+
+  /* ---------- 값 모으기 ---------- */
+  function digits(v){ return String(v || '').replace(/\D/g, ''); }
+  function pad2(v){ v = String(v); return v.length < 2 ? '0' + v : v; }
+
+  function splitDate(v){
+    var s = String(v || '');
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return {y:'', m:'', d:''};
+    return {y:m[1], m:m[2], d:m[3]};
+  }
+
+  function collect(){
+    var d = {
+      room: $('room').value.trim(),
+      name: $('name').value.trim(),
+      addr: $('addr').value.trim(),
+      job: (document.querySelector('input[name=job]:checked')||{}).value || '',
+      rrn1: digits($('rrn1').value),
+      rrn2: digits($('rrn2').value),
+      start: $('start').value,
+      end: $('end').value,
+      phone: $('phone').value.trim(),
+      emgPhone: $('emgPhone').value.trim(),
+      emgName: $('emgName').value.trim(),
+      emgRel: $('emgRel').value.trim(),
+      rent: $('rent').value.trim(),
+      deposit: $('deposit').value.trim(),
+      pay: (document.querySelector('input[name=pay]:checked')||{}).value || '',
+      receipt: (document.querySelector('input[name=receipt]:checked')||{}).value || '',
+      cashReceiptPhone: $('receiptPhone').value.trim(),
+      route: (document.querySelector('input[name=route]:checked')||{}).value || '',
+      choice: Array.prototype.map.call(document.querySelectorAll('input[name=choice]:checked'), function(x){ return x.value; })
+    };
+    return d;
+  }
+
+  function money(v){
+    var n = digits(v);
+    if(!n) return '';
+    return Number(n).toLocaleString('ko-KR') + '원';
+  }
+
+  function fmtPhone(v){
+    var n = digits(v);
+    if(!n) return '';
+    if(n.length === 11) return n.slice(0,3) + '-' + n.slice(3,7) + '-' + n.slice(7);
+    if(n.length === 10) return n.slice(0,3) + '-' + n.slice(3,6) + '-' + n.slice(6);
+    return n;
+  }
+
+  /* ---------- 서명 패드 ---------- */
+  // 서명 패드는 화면 크기와 무관하게 항상 같은 내부 해상도(PAD_W x PAD_H)로 그린다.
+  // (작은 계약서 서명란에 축소돼도 선 굵기가 일정하게 유지된다)
+  var PAD_W = 900, PAD_H = 260;
+  var cv = $('pad'), ctx = cv.getContext('2d'), drawing = false, dirty = false, last = null;
+  function initPad(){
+    cv.width = PAD_W; cv.height = PAD_H;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#14203c';
+  }
+  function padPos(e){
+    var r = cv.getBoundingClientRect();
+    var p = e.touches ? e.touches[0] : e;
+    return {x: (p.clientX - r.left) * (PAD_W / r.width), y: (p.clientY - r.top) * (PAD_H / r.height)};
+  }
+  function padDown(e){
+    e.preventDefault(); drawing = true; dirty = true; last = padPos(e);
+    $('sigwrap').classList.add('active'); $('sigph').style.display = 'none';
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x + 0.1, last.y + 0.1); ctx.stroke();
+  }
+  function padMove(e){
+    if(!drawing) return; e.preventDefault();
+    var p = padPos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+  }
+  function padUp(){ drawing = false; drawPreview(); }
+  cv.addEventListener('mousedown', padDown);
+  cv.addEventListener('mousemove', padMove);
+  window.addEventListener('mouseup', padUp);
+  cv.addEventListener('touchstart', padDown, {passive:false});
+  cv.addEventListener('touchmove', padMove, {passive:false});
+  cv.addEventListener('touchend', padUp);
+  $('clearSig').addEventListener('click', function(){
+    ctx.clearRect(0,0,cv.width,cv.height); dirty = false;
+    $('sigph').style.display = 'flex'; $('sigwrap').classList.remove('active'); drawPreview();
+  });
+
+  /* 서명 잉크 영역만 잘라내기 */
+  function sigBox(){
+    if(!dirty) return null;
+    var w = cv.width, h = cv.height;
+    var data;
+    try { data = ctx.getImageData(0, 0, w, h).data; } catch(e){ return null; }
+    var minX = w, minY = h, maxX = -1, maxY = -1;
+    for(var y = 0; y < h; y++){
+      for(var x = 0; x < w; x++){
+        if(data[(y*w + x)*4 + 3] > 8){
+          if(x < minX) minX = x;
+          if(x > maxX) maxX = x;
+          if(y < minY) minY = y;
+          if(y > maxY) maxY = y;
+        }
+      }
+    }
+    if(maxX < 0) return null;
+    var pad = 4;
+    minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+    maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
+    return {x:minX, y:minY, w:maxX - minX + 1, h:maxY - minY + 1};
+  }
+
+  /* ---------- 그리기 ---------- */
+  function drawPage(canvas, d, s){
+    s = s || 1;
+    canvas.width = Math.round(PAGE_W * s);
+    canvas.height = Math.round(PAGE_H * s);
+    var c = canvas.getContext('2d');
+    c.setTransform(1,0,0,1,0,0);
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, canvas.width, canvas.height);
+    if(bg) c.drawImage(bg, 0, 0, canvas.width, canvas.height);
+
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = INK;
+
+    function txt(str, x, y, size, maxW, align){
+      str = str == null ? '' : String(str);
+      if(!str) return;
+      var fs = size || L.fs;
+      c.font = (fs * s) + 'px ' + FONT;
+      c.textAlign = (align === 'right') ? 'right' : 'left';
+      if(maxW){
+        var w = c.measureText(str).width / s;
+        if(w > maxW){
+          fs = Math.max(9, fs * maxW / w);
+          c.font = (fs * s) + 'px ' + FONT;
+        }
+      }
+      c.fillText(str, x * s, y * s);
+    }
+    function mark(cx, cy, size){
+      var r = size * 0.48;
+      c.save();
+      c.strokeStyle = MARK; c.lineWidth = (MARK_LW + 0.6) * s; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo((cx - r * 0.85) * s, (cy + r * 0.05) * s);
+      c.lineTo((cx - r * 0.15) * s, (cy + r * 0.75) * s);
+      c.lineTo((cx + r * 0.95) * s, (cy - r * 0.75) * s);
+      c.stroke();
+      c.restore();
+    }
+    function oval(cx, cy, rx, ry){
+      c.save();
+      c.strokeStyle = MARK; c.lineWidth = (MARK_LW + 0.2) * s;
+      c.beginPath();
+      c.ellipse(cx * s, cy * s, rx * s, ry * s, 0, 0, Math.PI * 2);
+      c.stroke();
+      c.restore();
+    }
+    /* 인쇄된 '010-'·'-' 자국을 지운다 (칸 안쪽만, 흰색) */
+    function clearBox(x0, y0, x1, y1){
+      c.save(); c.fillStyle = '#ffffff';
+      c.fillRect(x0 * s, y0 * s, (x1 - x0) * s, (y1 - y0) * s);
+      c.restore(); c.fillStyle = INK;
+    }
+    /* 칸이 좁으면 글자를 줄이는 대신 가로로만 눌러서 칸 폭에 맞춘다 */
+    function txtFit(str, x, y, size, maxW){
+      str = str == null ? '' : String(str);
+      if(!str) return;
+      c.font = (size * s) + 'px ' + FONT;
+      c.textAlign = 'left';
+      var w = c.measureText(str).width / s;
+      var k = (maxW && w > maxW) ? maxW / w : 1;
+      c.save();
+      c.translate(x * s, y * s);
+      c.scale(k, 1);
+      c.fillStyle = INK;
+      c.fillText(str, 0, 0);
+      c.restore();
+    }
+
+    /* --- 기본 정보 --- */
+    txt(d.addr, L.addr.x, L.addr.y, L.fs, L.addr.maxW);
+    txt(d.name, L.name.x, L.name.y, L.fs, L.name.maxW);
+    txt(d.rrn1, L.rrn1.x, L.rrn1.y, L.fs, L.rrn1.maxW, L.rrn1.al);
+    txt(d.rrn2, L.rrn2.x, L.rrn2.y, L.fs, L.rrn2.maxW);
+
+    var st = splitDate(d.start), en = splitDate(d.end);
+    txt(st.y, L.sy.x, L.sy.y, L.fs, L.sy.maxW, L.sy.al); txt(st.m, L.sm.x, L.sm.y, L.fs, L.sm.maxW, L.sm.al); txt(st.d, L.sd.x, L.sd.y, L.fs, L.sd.maxW, L.sd.al);
+    txt(en.y, L.ey.x, L.ey.y, L.fs, L.ey.maxW, L.ey.al); txt(en.m, L.em.x, L.em.y, L.fs, L.em.maxW, L.em.al); txt(en.d, L.ed.x, L.ed.y, L.fs, L.ed.maxW, L.ed.al);
+
+    /* 휴대폰: 인쇄된 '010-  -' 틀 위에 겹쳐 쓰면 중간 번호가 -에 붙으므로, 칸만 지우고
+       '010-0000-0000' 전체를 다른 칸과 같은 크기로 한 번에 그린다. */
+    var ph = fmtPhone(d.phone);
+    if(ph){
+      clearBox(210, 246, 378, 270);
+      txt(ph, L.tel.x, L.tel.y, L.fs, L.tel.maxW);
+    }
+
+    /* 비상 연락망: '번호:'와 '성명:' 사이의 인쇄된 '010-  -'만 지우고 번호 전체를 그린다. */
+    var ep = fmtPhone(d.emgPhone);
+    if(ep){
+      clearBox(578, 246, 790, 270);
+      txt(ep, L.emg.x, L.emg.y, L.fs, L.emg.maxW);
+    }
+    txt(d.emgName, L.emgName.x, L.emgName.y, L.fs, L.emgName.maxW);
+    txt(d.emgRel, L.emgRel.x, L.emgRel.y, L.fs, L.emgRel.maxW);
+
+    txt(money(d.rent), L.rent.x, L.rent.y, L.fs, L.rent.maxW);
+    txt(money(d.deposit), L.deposit.x, L.deposit.y, L.fs, L.deposit.maxW);
+    txt(d.room ? d.room + '호' : '', L.room.x, L.room.y, L.fs, L.room.maxW);
+
+    /* --- 현금영수증 발급 시 휴대폰번호 --- */
+    if(d.receipt === 'O'){
+      var rp = fmtPhone(d.cashReceiptPhone);
+      txtFit(rp, L.receiptPhone.x, L.receiptPhone.y, 17, L.receiptPhone.maxW);
+    }
+
+    /* --- 체크 표시 --- */
+    function markGroup(g, val){
+      var conf = CHK[g];
+      conf.items.forEach(function(it){
+        if(it[0] === val) mark(it[1], conf.cy, conf.size);
+      });
+    }
+    markGroup('job', d.job);
+    markGroup('route', d.route);
+    (d.choice || []).forEach(function(v){ markGroup('choice', v); });
+
+    /* --- 지불방식 동그라미 / 현금영수증 --- */
+    if(PAY_POS[d.pay]){ var p = PAY_POS[d.pay]; oval(p.cx, PAY_CY, p.rx, PAY_RY); }
+    if(RECEIPT_POS[d.receipt]){ var rc = RECEIPT_POS[d.receipt]; oval(rc.cx, RECEIPT_CY, rc.rx, RECEIPT_RY); }
+
+    /* --- 서약자 이름 + 서명 (Ⅰ·Ⅱ·Ⅲ·최종) --- */
+    for(var i = 0; i < 4; i++){
+      txt(d.name, L.signerNameX[i], L.signerNameY[i], L.signerNameFs || 28, 150);
+    }
+    var box = sigBox();
+    if(box){
+      for(var k = 0; k < L.sig.length; k++){
+        var slot = L.sig[k];
+        var ar = box.w / box.h;
+        var dw = slot.w, dh = dw / ar;
+        if(dh > slot.h){ dh = slot.h; dw = dh * ar; }
+        var dx = slot.x + (slot.w - dw) / 2;
+        var dy = slot.y + (slot.h - dh) / 2;
+        c.drawImage(cv, box.x, box.y, box.w, box.h, dx * s, dy * s, dw * s, dh * s);
+      }
+    }
+
+    /* --- 날짜 --- */
+    txt(TODAY, L.date.x, L.date.y, L.fs, 112);
+  }
+
+  /* ---------- 미리보기 ---------- */
+  var prev = $('preview'), prevTimer = null;
+  function drawPreview(){
+    if(!bgReady) return;
+    var w = prev.parentNode.clientWidth - 16;
+    if(!w || w < 40) w = 320;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var s = (w * dpr) / PAGE_W;
+    drawPage(prev, collect(), s);
+  }
+  function schedulePreview(){
+    if(prevTimer) clearTimeout(prevTimer);
+    prevTimer = setTimeout(drawPreview, 120);
+  }
+  window.addEventListener('resize', function(){ setTimeout(drawPreview, 120); });
+
+  /* ---------- 입력값 연결 ---------- */
+  var params = new URLSearchParams(location.search);
+  function pre(k, v){ if(v !== null && v !== '' && v !== undefined){ var el = $(k); if(el) el.value = v; } }
+  pre('room', params.get('room'));
+  pre('rent', params.get('rent'));
+  pre('deposit', params.get('deposit'));
+  pre('start', params.get('start'));
+  pre('end', params.get('end'));
+  pre('name', params.get('name'));
+  pre('phone', params.get('phone'));
+  pre('receiptPhone', params.get('receiptPhone'));
+  function pick(name, val){
+    if(!val) return;
+    var el = document.querySelector('input[name="' + name + '"][value="' + val + '"]');
+    if(el) el.checked = true;
+  }
+  if(PREFILL){
+    pre('room', PREFILL.room); pre('name', PREFILL.name); pre('rent', PREFILL.rent); pre('deposit', PREFILL.deposit);
+    pre('start', PREFILL.start); pre('end', PREFILL.end); pre('phone', PREFILL.phone);
+    pre('receiptPhone', PREFILL.receiptPhone);
+    pick('pay', PREFILL.pay); pick('route', PREFILL.route); pick('receipt', PREFILL.receipt);
+  }
+  pick('job', params.get('job'));
+  pick('pay', params.get('pay'));
+  pick('route', params.get('route'));
+
+  ['rent','deposit'].forEach(function(id){
+    $(id).addEventListener('blur', function(){
+      var n = digits(this.value);
+      if(n) this.value = Number(n).toLocaleString('ko-KR');
+      schedulePreview();
+    });
+  });
+  ['rrn1','rrn2','phone','emgPhone','receiptPhone'].forEach(function(id){
+    $(id).addEventListener('input', function(){ this.value = this.value.replace(/[^\d]/g, ''); schedulePreview(); });
+  });
+  $('receiptPhone').addEventListener('blur', function(){ this.value = fmtPhone(this.value); schedulePreview(); });
+  $('phone').addEventListener('blur', function(){
+    var dd = digits(this.value);
+    if(dd.length === 11) this.value = dd.slice(0,3) + '-' + dd.slice(3,7) + '-' + dd.slice(7);
+    else if(dd.length === 10) this.value = dd.slice(0,3) + '-' + dd.slice(3,6) + '-' + dd.slice(6);
+    schedulePreview();
+  });
+  $('emgPhone').addEventListener('blur', function(){
+    var dd = digits(this.value);
+    if(dd.length === 11) this.value = dd.slice(0,3) + '-' + dd.slice(3,7) + '-' + dd.slice(7);
+    else if(dd.length === 10) this.value = dd.slice(0,3) + '-' + dd.slice(3,6) + '-' + dd.slice(6);
+    schedulePreview();
+  });
+
+  ['room','name','addr','start','end','emgName','emgRel'].forEach(function(id){
+    $(id).addEventListener('input', schedulePreview);
+    $(id).addEventListener('change', schedulePreview);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chips input'), function(el){
+    el.addEventListener('change', schedulePreview);
+  });
+
+  function syncReceiptPhone(){
+    var on = (document.querySelector('input[name=receipt]:checked')||{}).value === 'O';
+    $('receiptPhoneWrap').style.display = on ? 'flex' : 'none';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=receipt]'), function(el){
+    el.addEventListener('change', syncReceiptPhone);
+  });
+  syncReceiptPhone();
+
+  initPad();
+  setTimeout(drawPreview, 300);
+
+  /* ---------- 제출 ---------- */
+  function err(msg){
+    var b = $('errBox');
+    b.textContent = msg; b.classList.add('show');
+    window.scrollTo({top: b.getBoundingClientRect().top + window.pageYOffset - 220, behavior:'smooth'});
+    setTimeout(function(){ b.classList.remove('show'); }, 7000);
+  }
+
+  /* ---------- 완료 화면 ---------- */
+  /* no-cors 전송은 서버 응답을 읽을 수 없으므로, 접수번호 대신 전송 상태를 보여 주고
+     서명까지 끝난 화면을 그대로 담은 PDF를 브라우저에서 직접 만들어 저장할 수 있게 한다. */
+  function buildPdfBlob(jpegDataUrl, w, h){
+    var b64 = String(jpegDataUrl || ''), i = b64.indexOf('base64,');
+    if(i < 0) return null;
+    b64 = b64.slice(i + 7).replace(/\s/g, '');
+    var bin = atob(b64), img = new Uint8Array(bin.length);
+    for(var k = 0; k < bin.length; k++) img[k] = bin.charCodeAt(k);
+    var PW = 599.04, PH = 849.6;   /* 1248 x 1770 px 을 150dpi 로 놓은 A4 크기 (서버 PDF와 동일) */
+    var enc = new TextEncoder(), parts = [], off = 0, offs = {};
+    function put(str){ var b = enc.encode(str); parts.push(b); off += b.length; }
+    put('%PDF-1.4\n');
+    offs[1] = off; put('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    offs[2] = off; put('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+    offs[3] = off; put('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + ']'
+      + ' /Resources << /XObject << /Im0 4 0 R >> /ProcSet [/PDF /ImageC] >> /Contents 5 0 R >>\nendobj\n');
+    offs[4] = off; put('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h
+      + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>\nstream\n');
+    parts.push(img); off += img.length;
+    put('\nendstream\nendobj\n');
+    var content = 'q\n' + PW + ' 0 0 ' + PH + ' 0 0 cm\n/Im0 Do\nQ\n';
+    offs[5] = off; put('5 0 obj\n<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream\nendobj\n');
+    var xref = off, tail = 'xref\n0 6\n0000000000 65535 f \n';
+    for(var n = 1; n <= 5; n++){ var v = String(offs[n]); while(v.length < 10) v = '0' + v; tail += v + ' 00000 n \n'; }
+    tail += 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+    put(tail);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  function showDone(d){
+    $('formView').style.display = 'none'; $('bar').style.display = 'none';
+    $('done').style.display = 'block';
+    $('dRoom').textContent = d.room + '호';
+    $('dName').textContent = d.name;
+    $('dPeriod').textContent = d.start + (d.end ? ' ~ ' + d.end : ' ~ 퇴실 예정일 미정');
+    $('dNo').textContent = '전송 완료';
+
+    var link = $('dLink');
+    try {
+      var pdf = buildPdfBlob(d.img, d.imgW, d.imgH);
+      if(pdf){
+        if(link.href && link.href.indexOf('blob:') === 0) URL.revokeObjectURL(link.href);
+        link.href = URL.createObjectURL(pdf);
+        link.setAttribute('download', '일룸스테이_입실계약서_' + d.room + '호_' + d.name + '.pdf');
+        link.textContent = '내 계약서 PDF 저장';
+      } else {
+        link.style.display = 'none';
+      }
+    } catch(e){
+      link.style.display = 'none';
+    }
+    window.scrollTo(0, 0);
+  }
+
+  var sending = false;
+  $('submit').addEventListener('click', function(){
+    if(sending) return;
+    var d = collect();
+
+    if(!d.room) return err('ROOM NO.(호실)을 입력해 주세요.');
+    if(!d.name) return err('성명을 입력해 주세요.');
+    if(!d.addr) return err('본가 주소를 입력해 주세요.');
+    if(!d.job) return err('직업을 선택해 주세요.');
+    if(d.rrn1.length !== 6 || d.rrn2.length !== 7) return err('주민등록번호 13자리를 정확히 입력해 주세요.');
+    if(!d.start) return err('입주 시작일을 입력해 주세요.');
+    if(d.end && new Date(d.end) < new Date(d.start)) return err('퇴실 예정일이 입주 시작일보다 앞설 수 없습니다.');
+    if(digits(d.phone).length < 9) return err('휴대폰 번호를 확인해 주세요.');
+    if(!d.emgPhone || !d.emgName) return err('비상연락망 번호와 성명을 입력해 주세요.');
+    if(!d.rent) return err('입실료를 입력해 주세요.');
+    if(!d.deposit) return err('보증금을 입력해 주세요.');
+    if(!d.pay) return err('지불방식을 선택해 주세요.');
+    if(!d.receipt) return err('현금영수증 발급 여부(O/X)를 선택해 주세요.');
+    if(!d.route) return err('방문경로를 선택해 주세요.');
+    if(!d.choice.length) return err('본원 선택 이유를 하나 이상 선택해 주세요.');
+    if(!$('agree1').checked || !$('agree2').checked || !$('agree3').checked || !$('agree4').checked) return err('Ⅰ~Ⅳ 규정 동의에 모두 체크해 주세요.');
+    if(!$('agreeFinal').checked) return err('최종 서약 동의에 체크해 주세요.');
+    if(!dirty) return err('아래 서명란에 서명해 주세요.');
+    if(!bgReady) return err('계약서 양식을 아직 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+
+    var btn = $('submit');
+    sending = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>계약서를 만들고 있습니다…';
+
+    setTimeout(function(){
+      try{
+        var out = document.createElement('canvas');
+        var S = 2;
+        drawPage(out, d, S);
+        d.img = out.toDataURL('image/jpeg', 0.92);
+        d.imgW = out.width;
+        d.imgH = out.height;
+
+        fetch(GAS_EXEC_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          credentials: 'omit',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(d)
+        }).then(function(){
+          showDone(d);
+        }).catch(function(e){
+          sending = false; btn.disabled = false; btn.textContent = '계약서 제출하기';
+          err('전송 중 오류가 발생했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+        });
+      } catch(e){
+        sending = false; btn.disabled = false; btn.textContent = '계약서 제출하기';
+        err('계약서 이미지를 만들지 못했습니다: ' + (e && e.message ? e.message : e));
+      }
+    }, 30);
+  });
+})();
+</script>
+</body>
+</html>
